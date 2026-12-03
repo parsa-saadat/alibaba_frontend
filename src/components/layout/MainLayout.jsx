@@ -1,4 +1,3 @@
-import PromoBanner from '../home/PromoBannerComponent';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import NavbarComponent from './NavbarComponent';
@@ -28,7 +27,6 @@ const MainLayout = () => {
     /* pb برای نوار پایین موبایل (مثل اپ علی‌بابا) تا فوتر زیر آن گم نشود */
     <div className={`main-site-layout min-h-screen flex flex-col pb-14 lg:pb-0 ${pathname === '/' && atTop ? 'home-ambient-active' : ''}`}>
       {pathname === '/' && atTop && <div className="home-ambient-light" aria-hidden="true"><div /></div>}
-      {pathname === '/' && <PromoBanner />}
       <NavbarComponent />
       <main className="flex-1 min-h-[70vh]">
         <Outlet />

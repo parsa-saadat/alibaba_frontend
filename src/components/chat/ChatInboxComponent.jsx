@@ -137,9 +137,7 @@ function ChatInboxComponent({
                         : row.last_message?.body || row.first_seen_from || translateText('chat.noMessagesYet')}
                   </span>
                   <span className="chat-inbox-chips">
-                    {row.role === 'admin' ? (
-                      <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">{translateText('chat.buyerToSeller', { buyer: personName(row.buyer), seller: personName(row.seller) })}</span>
-                    ) : null}
+
                     {row.seller?.seller_trust ? (
                       <span className="chat-trust-chip">
                         <BadgeCheck size={11} />

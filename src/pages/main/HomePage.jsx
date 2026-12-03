@@ -3,10 +3,7 @@ import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import HeaderComponent from '../../components/home/HeaderComponent';
-import PromoBannerComponent from '../../components/home/PromoBannerComponent';
-import OfferProductsComponent from '../../components/home/OfferProductsComponent';
 import InfiniteProductsComponent from '../../components/home/InfiniteProductsComponent';
-import RecentlyViewedComponent from '../../components/product/RecentlyViewedComponent';
 import OurPolicyComponent from '../../components/home/OurPolicyComponnet';
 import FloatingToolbarComponent from '../../components/layout/FloatingToolbarComponent';
 import { API } from '../../config/api';
@@ -66,12 +63,6 @@ const HomePage = () => {
           </div>
         </div>
       )}
-
-      <div className="site-width max-w-[1440px] mx-auto px-4 mt-5 space-y-4">
-        <OfferProductsComponent products={products} loading={loading} />
-        {/* اخیراً مشاهده‌شده‌ها — برای کاربری که قبلاً محصولی باز کرده است */}
-        <RecentlyViewedComponent limit={8} />
-      </div>
 
       {/* فروشندگان برگزیده از صفحه اول حذف شد؛ کشف فروشندگان از طریق لینک «Suppliers» انجام می‌شود */}
       <InfiniteProductsComponent />

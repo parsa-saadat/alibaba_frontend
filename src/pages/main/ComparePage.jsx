@@ -1,6 +1,7 @@
 import { localizedField, readContent } from '../../i18n/content-fields';
+import { direction } from '../../i18n/runtime.js';
 import { t as translateText } from '../../i18n/runtime.js';
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -167,30 +168,6 @@ function ComparePage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  /*
-   * سرستون‌ها همراه با اسکرول صفحه می‌آیند و زیر هدر سایت می‌چسبند؛
-   * عنوان هر گروه هم دقیقاً زیر همان سرستون‌ها می‌ایستد (ارتفاعش اندازه‌گیری می‌شود).
-   */
-  const headRowRef = useRef(null);
-  const [headHeight, setHeadHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const el = headRowRef.current;
-    if (!el) {
-      setHeadHeight(0);
-      return undefined;
-    }
-    const measure = () => setHeadHeight(Math.round(el.getBoundingClientRect().height));
-    measure();
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', measure);
-      return () => window.removeEventListener('resize', measure);
-    }
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [products.length, loading]);
-
   /* نام فروشگاه، نشان اعتماد و امتیاز فروشنده از بک‌اند (نه از فیلدهای محصول) */
   const { sellers } = useSellerProfiles(products);
 
@@ -246,7 +223,7 @@ function ComparePage() {
   const empty = !loading && products.length === 0;
 
   return (
-    <div className="mx-auto site-width max-w-7xl px-3 py-5 sm:px-4 sm:py-6">
+    <div dir={direction} className="compare-page mx-auto site-width max-w-7xl px-3 py-5 sm:px-4 sm:py-6">
       {/* ───── هدر ───── */}
       <header className="card mb-4 flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
@@ -276,7 +253,7 @@ function ComparePage() {
           </div>
         </div>
 
-        {products.length > 0 && (
+        {compare.length > 0 && (
           <button
             type="button"
             onClick={clearCompare}
@@ -309,15 +286,15 @@ function ComparePage() {
         </div>
       ) : (
         <div className="card rounded-3xl">
-          <div className="overflow-x-auto lg:overflow-visible">
+          <div className="compare-table-scroll" tabIndex={0} role="region" aria-label={translateText('مقایسه‌ی محصولات ')}>
             <table
-              className="w-full min-w-[560px] table-fixed border-collapse text-sm sm:min-w-[680px]"
-              style={{ '--cmp-head': `${headHeight}px` }}
+              className="compare-table w-full table-fixed border-collapse text-sm"
+              style={{ minWidth: `${144 + Math.max(products.length, loading ? compare.length : 0) * 220}px` }}
             >
               <thead>
-                <tr ref={headRowRef}>
+                <tr>
                   <th
-                    className="w-24 border-b border-theme p-2 text-start text-[11px] font-bold muted sm:w-36 sm:p-3 lg:sticky lg:top-[var(--header-h,96px)] lg:z-30"
+                    className="w-24 border-b border-theme p-2 text-start text-[11px] font-bold muted sm:w-36 sm:p-3"
                     style={{ background: 'var(--card)' }}
                   >
                     {translateText('مشخصه ')}
@@ -333,8 +310,9 @@ function ComparePage() {
                     : products.map((product) => {
                         return (
                           <th
+                            scope="col"
                             key={product._id}
-                            className="border-b border-theme p-3 align-top font-normal lg:sticky lg:top-[var(--header-h,96px)] lg:z-30"
+                            className="border-b border-theme p-3 align-top font-normal"
                             style={{ background: 'var(--card)' }}
                           >
                             <div className="relative flex flex-col items-center gap-2">
@@ -357,13 +335,13 @@ function ComparePage() {
                                 <StorageImageComponent
                                   file={productImages(product)[0]}
                                   alt={product.name}
-                                  className="h-full w-full object-cover"
+                                  className="h-full w-full object-contain"
                                 />
                               </Link>
 
                               <Link
                                 to={`/product/${product._id}`}
-                                className="line-clamp-2 text-center text-[11px] font-black leading-5 hover:underline sm:text-xs"
+                                className="compare-product-name line-clamp-2 text-center text-[11px] font-black leading-5 hover:underline sm:text-xs"
                               >
                                 {product.name}
                               </Link>
@@ -382,12 +360,12 @@ function ComparePage() {
               </thead>
 
               <tbody>
-                {GROUPS.map((group) => (
+                {!loading && GROUPS.map((group) => (
                   <React.Fragment key={group.title}>
                     <tr>
                       <td
-                        colSpan={products.length + 1}
-                        className="border-b border-theme px-3 py-2 text-[11px] font-black lg:sticky lg:z-20 lg:top-[calc(var(--header-h,96px)+var(--cmp-head,0px)-1px)]"
+                        colSpan={(loading ? Math.max(compare.length, products.length) : products.length) + 1}
+                        className="border-b border-theme px-3 py-2 text-[11px] font-black"
                         style={{
                           background: 'var(--card2)',
                           color: 'var(--accent-text)',

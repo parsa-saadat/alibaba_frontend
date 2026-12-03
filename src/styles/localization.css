@@ -2884,3 +2884,62 @@ button.icon-control > svg { flex-shrink:0; }
  .product-loading-mobile-actions { display:flex; position:fixed; bottom:0; inset-inline:0; z-index:40; gap:8px; padding:10px 12px max(10px,env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--border); }
 }
 @media(prefers-reduced-motion:reduce) { .product-detail-loading .skeleton { animation:none!important; } }
+/* V46: use the account workspace instead of a capped/centred strip. */
+.account-shell-v38 .user-panel-body { max-width:none; gap:12px; }
+.account-shell-v38 .user-panel-main { flex:1 1 0%; width:0; min-width:0; padding:0; }
+.account-shell-v38 .user-panel-main > :is(.account-page,.account-dashboard,.profile-page) { width:100%; max-width:none; margin-inline:0; }
+@media(max-width:1023px) { .account-shell-v38 .user-panel-main { width:100%; } }
+/* Keep labels laid out at their final width while the rail reveals them. */
+@media(min-width:1024px) {
+ .account-shell-v38 .account-nav-v40 { transition:width 220ms ease,flex-basis 220ms ease; }
+ .account-shell-v38 .account-nav-v40 .account-nav-row { width:212px; min-height:44px; }
+ .account-shell-v38 .account-nav-v40 .account-nav-row > .user-rail-link,
+ .account-shell-v38 .account-nav-v40:not(.is-expanded) .account-nav-row > .user-rail-link { flex:1 1 auto; width:auto; height:44px; min-height:44px; padding:0 12px; justify-content:flex-start; gap:10px; }
+ .account-shell-v38 .account-nav-v40 .user-rail-text,
+ .account-shell-v38 .account-nav-v40:not(.is-expanded) .user-rail-text,
+ .account-shell-v38 .account-nav-v40.is-expanded .user-rail-text { display:inline-flex!important; flex:0 0 auto; max-width:none; white-space:nowrap; -webkit-line-clamp:unset; opacity:0; transform:translateY(3px); transition:opacity 140ms ease,transform 180ms ease; }
+ .account-shell-v38 .account-nav-v40.is-expanded .user-rail-text { opacity:1; transform:none; transition-delay:70ms; }
+ .account-shell-v38 .account-nav-v40 .account-submenu-toggle,
+ .account-shell-v38 .account-nav-v40:not(.is-expanded) .account-submenu-toggle { display:inline-flex!important; visibility:hidden; opacity:0; pointer-events:none; transition:opacity 140ms ease,visibility 140ms; }
+ .account-shell-v38 .account-nav-v40.is-expanded .account-submenu-toggle { visibility:visible; opacity:1; pointer-events:auto; transition-delay:70ms; }
+ .account-shell-v38 .account-nav-v40 .header-badge { flex-shrink:0; }
+ [data-testid='account-menu'] > .card { animation:profile-menu-enter 180ms ease both!important; }
+ .profile-menu-flyout { display:block; visibility:hidden; opacity:0; transform:translateY(5px); pointer-events:none; transition:opacity 160ms ease,transform 180ms ease,visibility 180ms; }
+ .profile-menu-section:is(:hover,:focus-within) > .profile-menu-flyout,.profile-menu-flyout.is-open { visibility:visible; opacity:1; transform:none; pointer-events:auto; }
+ .profile-menu-heading .account-link,.profile-menu-flyout .account-link { white-space:nowrap; }
+}
+@keyframes profile-menu-enter { from {opacity:0;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:reduce) {
+ .account-shell-v38 .account-nav-v40,.account-shell-v38 .account-nav-v40 .user-rail-text,.account-shell-v38 .account-nav-v40 .account-submenu-toggle,.profile-menu-flyout { transition:none!important; }
+ [data-testid='account-menu'] > .card { animation:none!important; }
+}
+/* Legacy account order routes also consume the available workspace width. */
+.account-shell-v38 .user-panel-main > :not(.chat-mobile-fullscreen) { width:100%; max-width:none; margin-inline:0; }
+/* V47: the complete account workspace (rail + content) shares the header edges. */
+@media(min-width:1024px) {
+ .account-shell-v38 .user-panel-bar-inner { max-width:1320px; }
+ .account-shell-v38 .user-panel-body { max-width:1368px; padding-inline:24px; margin-inline:auto; }
+}
+/* V48: square category thumbnails, independent of remaining card height. */
+@media(min-width:1024px) {
+ .category-showcase-product .category-showcase-image { flex:0 0 auto; width:100%; height:auto!important; aspect-ratio:1 / 1; }
+ .category-showcase-product .category-showcase-image > .storage-image-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+ .category-showcase-product > .category-showcase-price { margin-top:auto; }
+}
+/* Letterboxing belongs to the dark viewer, never a white panel behind contain. */
+.image-viewer-main,.image-viewer-stage,.image-viewer-canvas,.image-viewer-canvas > .storage-image-frame { background:transparent; border:0; padding:0; box-shadow:none; }
+/* One horizontal scroller owns the whole table; no competing sticky rows. */
+.compare-table-scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; border:1px solid var(--border); border-radius:18px; }
+.compare-table th,.compare-table td { overflow-wrap:anywhere; }
+.compare-table thead th { vertical-align:top; }
+.compare-table thead th:first-child { width:144px; }
+.compare-table tbody th[scope='row'] { width:144px; position:sticky; inset-inline-start:0; z-index:2; white-space:normal; background:var(--card); }
+.compare-table thead th:first-child { position:sticky; inset-inline-start:0; z-index:3; }
+.compare-table .compare-product-name { min-height:40px; }
+.compare-table thead th > .relative { padding-top:22px; }
+.compare-table thead th button { top:0; width:28px; height:28px; min-width:28px; min-height:28px; padding:0; }
+.compare-table-scroll:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; }
+@media(min-width:1024px) {
+ /* Leave room for two title lines, localized prices and status even on ultrawide screens. */
+ .category-showcase-product .category-showcase-image { width:min(100%,calc(var(--category-row-height,360px) - 215px)); align-self:center; }
+}

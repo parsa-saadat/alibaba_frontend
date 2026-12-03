@@ -63,6 +63,12 @@ function NavbarComponent() {
   const accountMenuRef = useRef(null);
   const headerRef = useRef(null);
   const [navigationHidden, setNavigationHidden] = useState(false);
+  const [mobileViewport, setMobileViewport] = useState(() => matchMedia('(max-width:767px)').matches);
+  useEffect(() => {
+    const media=matchMedia('(max-width:767px)');
+    const update=()=>{setMobileViewport(media.matches);setNavigationHidden(false);};
+    media.addEventListener('change',update);return()=>media.removeEventListener('change',update);
+  }, []);
   const home = location.pathname === '/';
   const [heroVisible, setHeroVisible] = useState(home);
   useEffect(() => {
@@ -87,7 +93,7 @@ function NavbarComponent() {
     window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
     return()=>{cancelAnimationFrame(frame);observer.disconnect();mutation.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);};
   }, [home]);
-  const searchHidden = navigationHidden || (home && heroVisible);
+  const searchHidden = (navigationHidden && mobileViewport) || (home && heroVisible);
   useEffect(() => {
     let previous = window.scrollY,
       movement = 0,
@@ -115,8 +121,11 @@ function NavbarComponent() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', scroll);
+    scroll();
     return () => {
       window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', scroll);
       cancelAnimationFrame(frame);
     };
   }, [mobileOpen]);

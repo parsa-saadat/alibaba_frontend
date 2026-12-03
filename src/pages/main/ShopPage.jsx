@@ -1488,11 +1488,7 @@ function ShopPage() {
               >
                 <Icon size={15} />
                 {item.label}
-                {item.key === 'suppliers' && isSuppliers && supplierTotal !== null && (
-                  <span className="rounded-full px-1.5 text-[10px] font-black" style={ACCENT_SOFT}>
-                    {toFa(supplierTotal)}
-                  </span>
-                )}
+
               </button>
             );
           })}

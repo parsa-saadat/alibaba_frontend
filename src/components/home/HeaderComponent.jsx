@@ -102,54 +102,7 @@ function HeroSearch() {
       {/* ───── موبایل: قرص جستجو + کارت‌های سرویس ───── */}
       <div className="mt-3 lg:hidden">
         <ProductSearchBox variant="hero" compact />
-        <div className="mt-3 grid grid-cols-4 gap-2">
-          {[
-            {
-              to: '/products',
-              icon: LayoutGrid,
-              label: translateText(' همه محصولات '),
-              tone: '#2563eb',
-            },
-            {
-              to: '/products?discount=true',
-              icon: Flame,
-              label: translateText(' پیشنهاد ویژه '),
-              tone: '#e2352c',
-            },
-            {
-              to: '/products',
-              icon: TrendingUp,
-              label: translateText(' پرفروش‌ها '),
-              tone: '#0d9488',
-            },
-            {
-              to: '/products?tab=suppliers',
-              icon: Store,
-              label: translateText(' فروشندگان '),
-              tone: '#7c3aed',
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label + item.to}
-                to={item.to}
-                className="card flex flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 text-[10px] font-bold transition hover:-translate-y-0.5"
-              >
-                <span
-                  className="grid h-10 w-10 place-items-center rounded-full"
-                  style={{
-                    background: 'color-mix(in srgb, ' + item.tone + ' 14%, transparent)',
-                    color: item.tone,
-                  }}
-                >
-                  <Icon size={18} />
-                </span>
-                <span className="w-full truncate text-center leading-4">{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
+
       </div>
 
       {/* ───── دسکتاپ: جعبه‌ی جستجوی بزرگ ───── */}
@@ -158,31 +111,7 @@ function HeroSearch() {
         style={{ border: '2px solid var(--primary-color)' }}
       >
         <ProductSearchBox variant="hero" />
-        <div
-          className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2.5 text-[11px] sm:mt-3 sm:gap-y-2 sm:pt-3 sm:text-sm muted"
-          style={{ borderTop: '1px solid var(--border)' }}
-        >
-          <Link
-            to="/products?discount=true"
-            className="flex items-center gap-1.5 hover:text-accent"
-          >
-            <Flame size={16} />
-            {translateText(' پیشنهادهای ویژه ')}
-          </Link>
-          <span className="hidden sm:block h-4 w-px" style={{ background: 'var(--border)' }} />
-          <Link to="/products" className="flex items-center gap-1.5 hover:text-accent">
-            <TrendingUp size={16} />
-            {translateText(' پرفروش‌ترین‌ها ')}
-          </Link>
-          <span className="hidden sm:block h-4 w-px" style={{ background: 'var(--border)' }} />
-          <Link
-            to="/products?tab=suppliers"
-            className="flex items-center gap-1.5 hover:text-accent"
-          >
-            <Store size={16} />
-            {translateText(' کشف فروشندگان ')}
-          </Link>
-        </div>
+
       </div>
     </section>
   );
@@ -430,30 +359,7 @@ function HeaderComponent({ products = [], categories = [], loading = false }) {
           </div>
         </section>
 
-        {/* کشف فروشندگان — لینک به تب «تأمین‌کنندگان» صفحه فروشگاه */}
-        <Link
-          to="/products?tab=suppliers"
-          className="seller-discovery-banner card mt-3 flex items-center justify-between gap-4 rounded-xl px-5 sm:px-6 py-4 hover:-translate-y-0.5 transition-transform"
-        >
-          <span className="seller-discovery-emblem" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <path
-                d="M9 21h30v20H9zM6 21l5-13h26l5 13M18 41V28h12v13M6 21c0 7 9 7 9 0 0 7 9 7 9 0 0 7 9 7 9 0 0 7 9 7 9 0"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="seller-discovery-banner__copy">
-            <b>{translateText('b2b.sellers')}</b>
-            <span>{translateText('b2b.sellersDesc')}</span>
-          </span>
-          <span className="seller-discovery-banner__action">
-            {translateText('مشاهده فروشندگان ')}
-            <ChevronLeft className="logical-icon" size={18} />
-          </span>
-        </Link>
+
       </div>
     </>
   );

@@ -2305,7 +2305,7 @@ textarea {
   position: relative;
   min-width: 0;
   min-height: 0;
-  background: white;
+  background: transparent;
 }
 .image-viewer-stage {
   width: 100%;
