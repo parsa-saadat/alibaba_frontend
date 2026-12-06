@@ -2678,5 +2678,19 @@
   "application.contactOnly": "Şimdilik yalnızca adınız, soyadınız ve iletişim telefonunuz gereklidir.",
   "application.contactDetails": "İletişim bilgileri",
   "application.reviewNote": "Hesap incelemesi için bilgilerinizi gönderin. Banka bilgileri daha sonra satıcı panelinizde eklenir.",
-  "home.noHotPicks": "Sıcak fırsat bulunmuyor"
+  "home.noHotPicks": "Sıcak fırsat bulunmuyor",
+  "mobileMarket.browse": "Pazaryerine göz at",
+  "mobileMarket.all": "Tümü",
+  "mobileMarket.categories": "Kategorilere göz at",
+  "mobileMarket.shortcuts": "Hızlı bağlantılar",
+  "mobileMarket.explore": "Ürünleri keşfedin ve özellikleri karşılaştırın",
+  "mobileMarket.products": "Tüm Ürünler",
+  "mobileMarket.suppliers": "Tedarikçiler",
+  "mobileMarket.discounted": "İndirimli",
+  "mobileMarket.end": "Tüm ürünler gösterildi",
+  "mobileMarket.minPrice": "Minimum fiyat",
+  "mobileMarket.maxPrice": "Maksimum fiyat",
+  "mobileMarket.resetFilters": "Sıfırla",
+  "mobileMarket.applyFilters": "Filtreleri uygula",
+  "mobileMarket.inStockOnly": "Yalnızca stoktakiler"
 }

@@ -1,3 +1,4 @@
+import MobileSiteHeader from './MobileSiteHeader';
 import { SECTIONS } from '../panel/UserNavbarComponent';
 import LanguageSelector from '../common/locale/LanguageSelectorComponent';
 import { formatNumber } from '../../i18n/runtime';
@@ -304,6 +305,7 @@ function NavbarComponent() {
         ref={headerRef}
         className={`site-header sticky top-0 z-50  ${home ? 'is-home-header' : ''} ${heroVisible ? 'home-hero-visible' : ''} ${navigationHidden ? 'is-search-hidden' : ''} ${home&&searchHidden ? 'is-home-search-hidden' : ''}`}
       >
+        <MobileSiteHeader onMenu={()=>setMobileOpen(true)} expanded={mobileOpen}/>
         {/* نوار اصلی هدر */}
         {/*
         موبایل: منو و لوگو کنار هم؛ اکشن‌ها جدا و جستجو در ردیف جمع‌شونده.

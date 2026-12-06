@@ -1592,3 +1592,6 @@ function ShopPage() {
 }
 
 export default ShopPage;
+
+// Shared with the homepage mobile feed; one filter UI and chip vocabulary.
+export { FiltersPanel, buildActiveChips };

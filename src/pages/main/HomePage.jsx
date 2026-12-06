@@ -2,6 +2,7 @@ import { direction as i18nDirection } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import MobileMarketplace from '../../components/home/MobileMarketplace';
 import HeaderComponent from '../../components/home/HeaderComponent';
 import InfiniteProductsComponent from '../../components/home/InfiniteProductsComponent';
 import OurPolicyComponent from '../../components/home/OurPolicyComponnet';
@@ -43,9 +44,10 @@ const HomePage = () => {
   return (
     /* رنگ‌ها از متغیرهای تم می‌آیند تا صفحه اول در تم روشن و تاریک یکسان باشد
        (قبلاً bg-white/text-[#222] ثابت بود و تم روی صفحه اول کار نمی‌کرد) */
-    <div dir={i18nDirection} style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="marketplace-home" dir={i18nDirection} style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       {/* نوار تبلیغاتی بالای صفحه — مثل نوار قرمز Alibaba.com */}
-      <HeaderComponent products={products} categories={categories} loading={loading} />
+      <MobileMarketplace products={products} categories={categories} loading={loading} />
+      <div className="desktop-home-header"><HeaderComponent products={products} categories={categories} loading={loading} /></div>
 
       {error && !loading && (
         <div className="site-width max-w-[1440px] mx-auto px-4 pt-6">
@@ -65,8 +67,8 @@ const HomePage = () => {
       )}
 
       {/* فروشندگان برگزیده از صفحه اول حذف شد؛ کشف فروشندگان از طریق لینک «Suppliers» انجام می‌شود */}
-      <InfiniteProductsComponent />
-      <OurPolicyComponent />
+      <div className="desktop-home-recommendations"><InfiniteProductsComponent />
+      <OurPolicyComponent /></div>
       <FloatingToolbarComponent />
     </div>
   );

@@ -1,3 +1,4 @@
+import MobileSiteHeader from './MobileSiteHeader';
 import React, { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import { direction as i18nDirection } from '../../i18n/runtime';
@@ -50,6 +51,7 @@ const UserLayout = () => {
 
   return (
     <div dir={i18nDirection} className="user-panel account-shell-v38 min-h-screen flex flex-col">
+      <MobileSiteHeader onMenu={()=>setNavOpen(v=>!v)} expanded={navOpen}/>
       <header className="user-panel-bar">
         <div className="user-panel-bar-inner">
         <div className="user-panel-bar-start">

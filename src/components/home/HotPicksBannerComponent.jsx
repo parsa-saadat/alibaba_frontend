@@ -13,7 +13,10 @@ function HotPicksBannerComponent({ products = [] }) {
   const card = useRef(null);
   const [limit, setLimit] = useState(1);
   useEffect(() => {
-    const observer = new ResizeObserver(() => setLimit(Math.max(0, Math.min(5, Math.floor((card.current.clientHeight - 140) / 78)))));
+    const observer = new ResizeObserver(() => {
+      const element = card.current;
+      if (element) setLimit(Math.max(0, Math.min(5, Math.floor((element.clientHeight - 140) / 78))));
+    });
     if (card.current) observer.observe(card.current);
     return () => observer.disconnect();
   }, []);

@@ -126,24 +126,13 @@ function SupplierCardComponent({ store }) {
     el.scrollBy({ left: dir * (rtl ? -1 : 1) * el.clientWidth * 0.8, behavior: 'smooth' });
   };
 
-  const priceRange =
-    store.min_price == null
-      ? '—'
-      : store.min_price === store.max_price
-        ? formatPrice(
-            store.min_price,
-            store.display_currency || store.matched_products?.[0]?.price?.currency,
-          )
-        : translateText('{{v0}} تا {{v1}}', {
-            v0: formatPrice(
-              store.min_price,
-              store.display_currency || store.matched_products?.[0]?.price?.currency,
-            ),
-            v1: formatPrice(
-              store.max_price,
-              store.display_currency || store.matched_products?.[0]?.price?.currency,
-            ),
-          });
+  // Older/demo responses may omit aggregate prices. Derive only from same-currency matches.
+  const priceCurrency=store.display_currency || products.find(p=>p.price?.currency)?.price?.currency;
+  const fallbackPrices=products.filter(p=>p.price?.amount!=null&&p.price?.amount!==''&&(!priceCurrency||p.price?.currency===priceCurrency)).map(p=>Number(finalPrice(p))).filter(n=>Number.isFinite(n)&&n>=0);
+  const numericPrice=value=>value==null||value===''?null:Number.isFinite(Number(value))?Number(value):null;
+  const minimum=numericPrice(store.min_price) ?? (fallbackPrices.length?Math.min(...fallbackPrices):null);
+  const maximum=numericPrice(store.max_price) ?? (fallbackPrices.length?Math.max(...fallbackPrices):minimum);
+  const priceRange=minimum==null?'—':minimum===maximum?formatPrice(minimum,priceCurrency):translateText('{{v0}} تا {{v1}}',{v0:formatPrice(minimum,priceCurrency),v1:formatPrice(maximum,priceCurrency)});
 
   return (
     <article className="card min-w-0 rounded-3xl p-4 sm:p-5">

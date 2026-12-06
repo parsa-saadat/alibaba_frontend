@@ -2678,5 +2678,19 @@
   "application.contactOnly": "Only your name and contact phone are needed now.",
   "application.contactDetails": "Contact details",
   "application.reviewNote": "Submit your details for account review. Bank details are added later in your seller panel.",
-  "home.noHotPicks": "No hot offers available"
+  "home.noHotPicks": "No hot offers available",
+  "mobileMarket.browse": "Browse marketplace",
+  "mobileMarket.all": "All",
+  "mobileMarket.categories": "Browse categories",
+  "mobileMarket.shortcuts": "Quick links",
+  "mobileMarket.explore": "Explore products and compare specifications",
+  "mobileMarket.products": "All Products",
+  "mobileMarket.suppliers": "Suppliers",
+  "mobileMarket.discounted": "Discounted",
+  "mobileMarket.end": "You have seen all products",
+  "mobileMarket.minPrice": "Minimum price",
+  "mobileMarket.maxPrice": "Maximum price",
+  "mobileMarket.resetFilters": "Reset",
+  "mobileMarket.applyFilters": "Apply filters",
+  "mobileMarket.inStockOnly": "In-stock only"
 }

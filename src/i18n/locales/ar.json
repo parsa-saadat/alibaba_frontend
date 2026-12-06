@@ -2678,5 +2678,19 @@
   "application.contactOnly": "نحتاج الآن إلى اسمك ورقم هاتف التواصل فقط.",
   "application.contactDetails": "بيانات التواصل",
   "application.reviewNote": "أرسل بياناتك لمراجعة الحساب. تُضاف البيانات البنكية لاحقاً في لوحة البائع.",
-  "home.noHotPicks": "لا توجد عروض مميزة"
+  "home.noHotPicks": "لا توجد عروض مميزة",
+  "mobileMarket.browse": "تصفح السوق",
+  "mobileMarket.all": "الكل",
+  "mobileMarket.categories": "تصفح الفئات",
+  "mobileMarket.shortcuts": "روابط سريعة",
+  "mobileMarket.explore": "استكشف المنتجات وقارن المواصفات",
+  "mobileMarket.products": "كل المنتجات",
+  "mobileMarket.suppliers": "الموردون",
+  "mobileMarket.discounted": "منتجات مخفضة",
+  "mobileMarket.end": "تم عرض جميع المنتجات",
+  "mobileMarket.minPrice": "السعر الأدنى",
+  "mobileMarket.maxPrice": "السعر الأقصى",
+  "mobileMarket.resetFilters": "إعادة تعيين",
+  "mobileMarket.applyFilters": "تطبيق الفلاتر",
+  "mobileMarket.inStockOnly": "المتوفر فقط"
 }
