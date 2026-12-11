@@ -26,8 +26,8 @@ function PrePage() {
       .then((res) => {
         if (res.data.success) {
           toast.success(translateText("کد تایید ارسال شد"));
-          const dev = res.data.body ? `&code=${res.data.body}` : '';
-          navigate(`/auth/verify?phone=${encodeURIComponent(normalized)}${dev}`);
+          const devCode = typeof res.data.body === 'string' && /^\d{6}$/.test(res.data.body) ? res.data.body : '';
+          navigate(`/auth/verify?phone=${encodeURIComponent(normalized)}`, {state:{devCode}});
         } else {
           toast.error(res.data.message || translateText("خطا در ارسال کد"));
         }

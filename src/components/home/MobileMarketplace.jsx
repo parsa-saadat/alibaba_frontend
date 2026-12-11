@@ -1,3 +1,4 @@
+import RecentlyViewed from '../product/RecentlyViewedComponent';
 import MobileInfiniteProducts from './MobileInfiniteProducts';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -43,6 +44,7 @@ export default function MobileMarketplace({ products=[], categories=[], loading=
    </section>)}
    {!loading&&<Link className="mobile-marketplace-view-all" to={destination(selectedCategory)}>{t('مشاهده همه ') }<ArrowLeft className="logical-icon" size={17}/></Link>}
   </div>
+  {phone&&<RecentlyViewed compact/>}
   {phone&&<MobileInfiniteProducts categoryId={selected} mode={mode} categories={categories} products={products} onCategoryChange={setSelected} onModeChange={setMode}/>}
  </section>;
 }

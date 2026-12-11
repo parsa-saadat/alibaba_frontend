@@ -26,8 +26,8 @@ import {
   Store,
   Sun,
   Ticket,
-  UserRound,
-} from 'lucide-react';
+  UserRound } from
+'lucide-react';
 import { useShop } from '../../contexts/ShopContext';
 import { userFullName } from '../../utils/helpers/user';
 import { validateEmailSyntax } from '../../utils/validators/email.validator';
@@ -60,18 +60,18 @@ const maskPhone = (phone) => {
 };
 
 function Row({ icon: Icon, label, value, to, action, disabled = false, note = '' }) {
-  const body = (
-    <span className="profile-row-body">
+  const body =
+  <span className="profile-row-body">
       <b>{label}</b>
       {note ? <em>{note}</em> : null}
-    </span>
-  );
+    </span>;
 
-  const icon = (
-    <span className="profile-row-icon" aria-hidden="true">
+
+  const icon =
+  <span className="profile-row-icon" aria-hidden="true">
       <Icon size={15} />
-    </span>
-  );
+    </span>;
+
 
   /* ردیف‌های دارای کنترل (سکو/دکمه) نباید خودشان دکمه یا لینک باشند */
   if (value !== undefined && typeof value !== 'string') {
@@ -80,45 +80,45 @@ function Row({ icon: Icon, label, value, to, action, disabled = false, note = ''
         {icon}
         {body}
         <span className="profile-row-control">{value}</span>
-      </div>
-    );
+      </div>);
+
   }
 
-  const inner = (
-    <>
+  const inner =
+  <>
       {icon}
       <span className="profile-row-body">
         <b>{label}</b>
         {value ? <small><bdi dir="auto">{value}</bdi></small> : null}
         {note ? <em>{note}</em> : null}
       </span>
-      {disabled ? (
-        <span className="profile-row-soon">{translateText('profile.notAvailableShort')}</span>
-      ) : (
-        <ChevronLeft size={15} className="logical-icon profile-row-chevron" />
-      )}
-    </>
-  );
+      {disabled ?
+    <span className="profile-row-soon">{translateText('profile.notAvailableShort')}</span> :
+
+    <ChevronLeft size={15} className="logical-icon profile-row-chevron" />
+    }
+    </>;
+
 
   if (disabled)
-    return (
-      <div className="profile-row is-disabled" aria-disabled="true">
+  return (
+    <div className="profile-row is-disabled" aria-disabled="true">
         {inner}
-      </div>
-    );
+      </div>);
+
 
   const className = `profile-row${to ? ' is-link' : ''}`;
   if (to)
-    return (
-      <Link to={to} className={className}>
+  return (
+    <Link to={to} className={className}>
         {inner}
-      </Link>
-    );
+      </Link>);
+
   return (
     <button type="button" className={className} onClick={action?.onClick}>
       {inner}
-    </button>
-  );
+    </button>);
+
 }
 
 function Card({ icon: Icon, title, children }) {
@@ -131,8 +131,8 @@ function Card({ icon: Icon, title, children }) {
         <b>{title}</b>
       </header>
       <div className="profile-card-list">{children}</div>
-    </section>
-  );
+    </section>);
+
 }
 
 export default function AccountProfilePage() {
@@ -145,7 +145,7 @@ export default function AccountProfilePage() {
     firstname: localizedField(user?.firstname) || '',
     lastname: localizedField(user?.lastname) || '',
     username: user?.username || '',
-    email: localizedField(user?.email) || '',
+    email: localizedField(user?.email) || ''
   });
 
   const name = useMemo(() => userFullName(user) || user?.username || '', [user]);
@@ -159,7 +159,7 @@ export default function AccountProfilePage() {
       firstname: localizedField(user?.firstname) || '',
       lastname: localizedField(user?.lastname) || '',
       username: user?.username || '',
-      email,
+      email
     });
     setEditing(true);
     document.getElementById('profile-edit-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -172,36 +172,36 @@ export default function AccountProfilePage() {
 
     if (!username) return toast.error(translateText('نام کاربری نمی‌تواند خالی باشد'));
     if (emailValue && !validateEmailSyntax(emailValue))
-      return toast.error(translateText('ایمیل وارد‌شده معتبر نیست'));
+    return toast.error(translateText('ایمیل وارد‌شده معتبر نیست'));
 
     const unchanged =
-      username === (user.username || '') &&
-      form.firstname.trim() === (localizedField(user?.firstname) || '') &&
-      form.lastname.trim() === (localizedField(user?.lastname) || '') &&
-      emailValue === email;
+    username === (user.username || '') &&
+    form.firstname.trim() === (localizedField(user?.firstname) || '') &&
+    form.lastname.trim() === (localizedField(user?.lastname) || '') &&
+    emailValue === email;
     if (unchanged) return toast.info(translateText('تغییری برای ذخیره وجود ندارد'));
 
     setSaving(true);
-    axios
-      .put(
-        `${API}/user/${user._id}`,
-        {
-          username,
-          firstname: form.firstname.trim(),
-          lastname: form.lastname.trim(),
-          email: emailValue,
-        },
-        authHeaders(),
-      )
-      .then(() => {
-        toast.success(translateText('profile.saved'));
-        setEditing(false);
-        refreshUser();
-      })
-      .catch((error) =>
-        toast.error(error?.response?.data?.message || translateText('خطا در ذخیره مشخصات')),
-      )
-      .finally(() => setSaving(false));
+    axios.
+    put(
+      `${API}/user/${user._id}`,
+      {
+        username,
+        firstname: form.firstname.trim(),
+        lastname: form.lastname.trim(),
+        email: emailValue
+      },
+      authHeaders()
+    ).
+    then(() => {
+      toast.success(translateText('profile.saved'));
+      setEditing(false);
+      refreshUser();
+    }).
+    catch((error) =>
+    toast.error(error?.response?.data?.message || translateText('خطا در ذخیره مشخصات'))
+    ).
+    finally(() => setSaving(false));
   };
 
   const copyMemberCode = async () => {
@@ -225,24 +225,24 @@ export default function AccountProfilePage() {
           <div className="profile-hero-id">
             <h1>{name || translateText('account.guest')}</h1>
             <div className="profile-hero-chips">
-              {isSeller ? (
-                <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
+              {isSeller ?
+              <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
                   <Store size={11} />
                   {translateText('profile.sellerBadge')}
-                </span>
-              ) : null}
-              {user?.seller_trust === true ? (
-                <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
+                </span> :
+              null}
+              {user?.seller_trust === true ?
+              <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
                   <BadgeCheck size={11} />
                   {translateText('chat.trustedSeller')}
-                </span>
-              ) : null}
-              {isAdmin ? (
-                <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
+                </span> :
+              null}
+              {isAdmin ?
+              <span className="chip !cursor-default !py-0.5 !px-2 text-[10px]">
                   <ShieldCheck size={11} />
                   {translateText('profile.adminBadge')}
-                </span>
-              ) : null}
+                </span> :
+              null}
             </div>
 
             <div className="profile-hero-lines">
@@ -263,8 +263,8 @@ export default function AccountProfilePage() {
                   className="profile-mini"
                   onClick={copyMemberCode}
                   title={translateText('profile.copy')}
-                  aria-label={translateText('profile.copy')}
-                >
+                  aria-label={translateText('profile.copy')}>
+                  
                   {copied ? <Check size={12} /> : <Copy size={12} />}
                 </button>
               </span>
@@ -283,47 +283,47 @@ export default function AccountProfilePage() {
           </div>
         </div>
 
-        {editing ? (
-          <form id="profile-edit-form" onSubmit={save} className="profile-edit">
+        {editing ?
+        <form id="profile-edit-form" onSubmit={save} className="profile-edit">
             <div className="profile-edit-grid">
               <label className="text-xs muted">
                 {translateText('نام ')}
                 <input
-                  className="input mt-1"
-                  value={form.firstname}
-                  maxLength={80}
-                  onChange={(event) => setForm({ ...form, firstname: event.target.value })}
-                />
+                className="input mt-1"
+                value={form.firstname}
+                maxLength={80}
+                onChange={(event) => setForm({ ...form, firstname: event.target.value })} />
+              
               </label>
               <label className="text-xs muted">
                 {translateText('نام خانوادگی ')}
                 <input
-                  className="input mt-1"
-                  value={form.lastname}
-                  maxLength={80}
-                  onChange={(event) => setForm({ ...form, lastname: event.target.value })}
-                />
+                className="input mt-1"
+                value={form.lastname}
+                maxLength={80}
+                onChange={(event) => setForm({ ...form, lastname: event.target.value })} />
+              
               </label>
               <label className="text-xs muted">
                 {translateText('profile.usernameLabel')}
                 <input
-                  className="input mt-1"
-                  dir="ltr"
-                  value={form.username}
-                  maxLength={40}
-                  onChange={(event) => setForm({ ...form, username: event.target.value })}
-                />
+                className="input mt-1"
+                dir="ltr"
+                value={form.username}
+                maxLength={40}
+                onChange={(event) => setForm({ ...form, username: event.target.value })} />
+              
               </label>
               <label className="text-xs muted">
                 {translateText('ایمیل ')}
                 <input
-                  className="input mt-1"
-                  dir="ltr"
-                  type="email"
-                  value={form.email}
-                  maxLength={120}
-                  onChange={(event) => setForm({ ...form, email: event.target.value })}
-                />
+                className="input mt-1"
+                dir="ltr"
+                type="email"
+                value={form.email}
+                maxLength={120}
+                onChange={(event) => setForm({ ...form, email: event.target.value })} />
+              
               </label>
             </div>
             <p className="profile-edit-note">{translateText('profile.editNote')}</p>
@@ -335,8 +335,8 @@ export default function AccountProfilePage() {
                 {translateText('chat.cancelEdit')}
               </button>
             </div>
-          </form>
-        ) : null}
+          </form> :
+        null}
       </section>
 
       <div className="profile-cards">
@@ -345,16 +345,16 @@ export default function AccountProfilePage() {
             icon={Pencil}
             label={translateText('profile.myProfile')}
             value={name}
-            action={{ onClick: startEdit }}
-          />
+            action={{ onClick: startEdit }} />
+          
           <Row icon={MapPin} label={translateText('profile.addresses')} to="/address" />
           <Row icon={Heart} label={translateText('account.favorites')} to="/account/saved" />
           <Row
             icon={Store}
             label={translateText(isAdmin ? 'profile.adminBadge' : isSeller ? 'پنل فروشنده' : 'account.becomeSeller')}
             note={isAdmin ? '' : isSeller ? translateText('profile.sellerActive') : translateText('profile.sellerApplyHint')}
-            to={isAdmin ? '/admin' : isSeller ? '/seller' : '/account/seller-application'}
-          />
+            to={isAdmin ? '/admin' : isSeller ? '/seller' : '/account/seller-application'} />
+          
         </Card>
 
         <Card icon={ShieldCheck} title={translateText('profile.accountSecurity')}>
@@ -363,21 +363,21 @@ export default function AccountProfilePage() {
             label={translateText('profile.loginPhone')}
             value={maskPhone(user?.phone)}
             note={translateText('profile.loginPhoneNote')}
-            disabled
-          />
+            disabled />
+          
           <Row
             icon={Mail}
             label={translateText('profile.changeEmail')}
             value={email ? maskEmail(email) : translateText('profile.notSet')}
-            action={{ onClick: startEdit }}
-          />
+            action={{ onClick: startEdit }} />
+          
 
           <Row
             icon={LogOut}
             label={translateText('profile.deleteAccount')}
             note={translateText('profile.supportOnly')}
-            disabled
-          />
+            disabled />
+          
         </Card>
 
         <Card icon={Globe2} title={translateText('profile.preferences')}>
@@ -385,71 +385,71 @@ export default function AccountProfilePage() {
             icon={Globe2}
             label={translateText('profile.language')}
             value={
-              <select
-                className="profile-select"
-                value={currentLanguage}
-                aria-label={translateText('profile.language')}
-                onChange={(event) => setPreferences(event.target.value, currentCurrency)}
-              >
-                {languageCodes.map((code) => (
-                  <option key={code} value={code}>
+            <select
+              className="profile-select"
+              value={currentLanguage}
+              aria-label={translateText('profile.language')}
+              onChange={(event) => setPreferences(event.target.value, currentCurrency)}>
+              
+                {languageCodes.map((code) =>
+              <option key={code} value={code}>
                     {code.toUpperCase()}
                   </option>
-                ))}
+              )}
               </select>
-            }
-          />
+            } />
+          
           <Row
             icon={Coins}
             label={translateText('profile.currency')}
             value={
-              <select
-                className="profile-select"
-                value={currentCurrency}
-                aria-label={translateText('profile.currency')}
-                onChange={(event) => setPreferences(currentLanguage, event.target.value)}
-              >
-                {currencies.map((code) => (
-                  <option key={code} value={code}>
+            <select
+              className="profile-select"
+              value={currentCurrency}
+              aria-label={translateText('profile.currency')}
+              onChange={(event) => setPreferences(currentLanguage, event.target.value)}>
+              
+                {currencies.map((code) =>
+              <option key={code} value={code}>
                     {code}
                   </option>
-                ))}
+              )}
               </select>
-            }
-          />
+            } />
+          
           <Row
             icon={theme === 'dark' ? Moon : Sun}
             label={translateText('profile.darkMode')}
             value={
-              <button type="button" className="profile-switch" onClick={toggleTheme} role="switch" aria-label={translateText('profile.darkMode')} aria-checked={theme === 'dark'}>
+            <button type="button" className="profile-switch" onClick={toggleTheme} role="switch" aria-label={translateText('profile.darkMode')} aria-checked={theme === 'dark'}>
                 <span className={`profile-switch-knob${theme === 'dark' ? ' is-dark' : ''}`} aria-hidden="true" />
               </button>
-            }
-          />
+            } />
+          
           <Row
             icon={BellOff}
             label={translateText('profile.messageSound')}
             value={
-              <button
-                type="button"
-                className="profile-switch"
-                role="switch"
-                aria-checked={soundOn}
-                onClick={() => {
-                  const next = !soundOn;
-                  setSoundEnabled(next);
-                  setSoundOn(next);
-                  if (next) playChime();
-                }}
-              >
+            <button
+              type="button"
+              className="profile-switch"
+              role="switch"
+              aria-checked={soundOn}
+              onClick={() => {
+                const next = !soundOn;
+                setSoundEnabled(next);
+                setSoundOn(next);
+                if (next) playChime();
+              }}>
+              
                 <span className={`profile-switch-knob${soundOn ? ' is-dark' : ''}`} aria-hidden="true" />
                 <span>{soundOn ? translateText('profile.soundOn') : translateText('profile.soundOff')}</span>
               </button>
-            }
-          />
-          <Row icon={CreditCard} label={translateText('account.payment')} to="/account/payment" />
+            } />
+          
+          
         </Card>
       </div>
-    </div>
-  );
+    </div>);
+
 }

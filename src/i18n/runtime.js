@@ -11,7 +11,7 @@ const read = (key) => {
     return null;
   }
 };
-export const language = languages.includes(read('app.language')) ? read('app.language') : 'en';
+export const language = languages.includes(read('app.language')) ? read('app.language') : 'fa';
 export const currency = currencies.includes(read('app.currency.v3'))
   ? read('app.currency.v3')
   : { en: 'USD', fa: 'IRT', ar: 'AED', tr: 'TRY' }[language];

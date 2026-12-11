@@ -32,7 +32,7 @@ export default function MobileInfiniteProducts({ categoryId='', mode='products',
     if(filters.sort)params.sort=isSupplier?({cheap:'price_asc',expensive:'price_desc'}[filters.sort]||filters.sort):filters.sort;
     for(const key of ['min_production','max_production'])if(params[key])params[key]=productionYearForApi(params[key]);
     if(isSupplier){if(params.name){params.q=params.name;delete params.name;}if(params.stock_status==='IN_STOCK'){params.in_stock='true';delete params.stock_status;}params.products_per_store=8;}
-    const response=await axios.get(`${API}/product${isSupplier?'/stores':''}`,{params,signal:controller.signal,timeout:15000});
+    const response=await axios.get(`${API}/product${isSupplier?'/sellers':''}`,{params,signal:controller.signal,timeout:15000});
     if(current.dead)return;
     const rows=getList(response),body=getBody(response);const fresh=rows.filter(p=>{const id=String(p._id||p.id||'');if(!id||current.ids.has(id))return false;current.ids.add(id);return true;});
     setItems(old=>[...old,...fresh]);

@@ -32,7 +32,7 @@ const MainLayout = () => {
         <Outlet />
       </main>
       <FooterComponent />
-      <MobileBottomNavComponent />
+
       <ChatDockComponent />
     </div>
   );

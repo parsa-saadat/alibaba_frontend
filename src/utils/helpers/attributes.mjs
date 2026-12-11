@@ -7,7 +7,7 @@ export function attributeMap(row,field){
  if(typeof value==='string'&&!Object.keys(result).length)result.en=value;
  return Object.fromEntries(Object.entries(result).filter(([,value])=>typeof value==='string'));
 }
-export const editableAttributes=rows=>(Array.isArray(rows)?rows:[]).map(row=>({name:attributeMap(row,'name'),value:attributeMap(row,'value')}));
+export const editableAttributes=rows=>(Array.isArray(rows)?rows:[]).map(row=>({name:{...attributeMap(row,'name'),en:Object.values(attributeMap(row,'name')).find(Boolean)||''},value:{...attributeMap(row,'value'),en:Object.values(attributeMap(row,'value')).find(Boolean)||''}}));
 export function attributePayload(rows){
  return editableAttributes(rows).map(row=>Object.fromEntries(['name','value'].map(field=>[field,Object.fromEntries(Object.entries(row[field]).map(([code,text])=>[code,text.trim()]).filter(([,text])=>text))]))).filter(row=>Object.keys(row.name).length||Object.keys(row.value).length);
 }
@@ -18,5 +18,5 @@ export function validAttributes(rows){
  }));
 }
 export function displayAttributes(rows,locale){
- return editableAttributes(rows).flatMap(row=>{const code=[locale,'en',...attributeLanguages].find(code=>row.name[code]?.trim()&&row.value[code]?.trim());return code?[{name:row.name[code],value:row.value[code]}]:[];});
+ return editableAttributes(rows).flatMap(row=>{const code=['en',...attributeLanguages].find(code=>row.name[code]?.trim()&&row.value[code]?.trim());return code?[{name:row.name[code],value:row.value[code]}]:[];});
 }

@@ -29,20 +29,23 @@ export default function ExchangeRates() {
         });
     load();
     const timer = setInterval(load, 300000);
+    window.addEventListener('panel-rates-refresh',load);
     return () => {
       controller.abort();
       clearInterval(timer);
+      window.removeEventListener('panel-rates-refresh',load);
     };
   }, []);
   return (
     <section className="space-y-3">
       <h2 className="font-bold">{t('نرخ ارز')}</h2>
-      {failed ? (
+      {failed || quote && !quote.display_rates?.length ? (
         <p role="status" className="text-sm muted">
           {t('نرخ ارز در دسترس نیست')}
         </p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          {!quote&&[0,1,2,3].map(i=><div key={i} className="skeleton h-24 rounded-2xl"/>)}
           {(quote?.display_rates || [])
             .filter((row) => ['USD', 'EUR', 'TRY', 'AED'].includes(row.source))
             .map((row) => (
@@ -55,7 +58,7 @@ export default function ExchangeRates() {
             ))}
         </div>
       )}
-      {quote && !failed && (
+      {quote?.display_rates?.length > 0 && !failed && (
         <p className="text-xs muted" dir="ltr">
           {quote.provider} · {quote.fetched_at ? new Date(quote.fetched_at).toLocaleString() : ''}
         </p>

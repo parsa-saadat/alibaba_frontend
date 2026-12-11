@@ -61,9 +61,9 @@ function ProductComponent({
   const inCompare = compare.includes(id);
   const discount = hasDiscount(product);
 
-  const rawStock = product.stock == null || product.stock === '' ? null : Number(product.stock);
+  const rawStock = Number(product.min_order ?? 1);
   const stock = Number.isFinite(rawStock) ? Math.max(0, Math.floor(rawStock)) : null;
-  const soldOut = product.stock_status === 'OUT_OF_STOCK' || stock === 0;
+  const soldOut = false;
 
   const rating = Number(ratingOf(product)) || 0;
 
@@ -160,7 +160,7 @@ function ProductComponent({
         <span className="text-rose-500 font-bold">{translateText('ناموجود')}</span>
       ) : stock !== null ? (
         <span>
-          {translateText('موجودی: ')}
+          {translateText('ad.minOrder') + ': '}
           {toFa(stock)}
         </span>
       ) : (
@@ -169,11 +169,7 @@ function ProductComponent({
     </div>
   );
 
-  const storeBlock = product.store_id && product.store_name && (
-    <Link to={`/store/${product.store_id}`} className="relative z-20 truncate hover:underline">
-      {product.store_name}
-    </Link>
-  );
+  const storeBlock = product.seller_name ? <Link to={`/seller-profile/${probeSellerId}`} className="relative z-20 truncate hover:underline">{product.seller_name}</Link> : null;
 
   const trustBlock = (
     <TrustBadge trust={knownTrust} storeId={probeStoreId} sellerId={probeSellerId} debug />

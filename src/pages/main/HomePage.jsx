@@ -47,6 +47,7 @@ const HomePage = () => {
     <div className="marketplace-home" dir={i18nDirection} style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       {/* نوار تبلیغاتی بالای صفحه — مثل نوار قرمز Alibaba.com */}
       <MobileMarketplace products={products} categories={categories} loading={loading} />
+
       <div className="desktop-home-header"><HeaderComponent products={products} categories={categories} loading={loading} /></div>
 
       {error && !loading && (

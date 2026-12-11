@@ -1,3 +1,4 @@
+import {getToken} from '../../utils/helpers/storage';
 import LanguageSelector from '../common/locale/LanguageSelectorComponent';
 import { direction as i18nDirection } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
@@ -9,7 +10,7 @@ import { useShop } from '../../contexts/ShopContext';
 const DashboardLayout = () => {
   const { user } = useShop();
 
-  if (!user) {
+  if (!user || !getToken()) {
     return (
       <div className="min-h-screen flex flex-col gap-4 items-center justify-center p-6">
         <LanguageSelector variant="admin" />

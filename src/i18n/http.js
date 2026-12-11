@@ -1,3 +1,4 @@
+import {getToken} from '../utils/helpers/storage';
 import { readContent, writeContent } from './content-fields';
 import axios from 'axios';
 import { API } from '../config/api';
@@ -6,6 +7,10 @@ axios.interceptors.request.use((config) => {
   const url = new URL(config.url || '', window.location.origin);
   const base = new URL(API.endsWith('/') ? API : API + '/', window.location.origin);
   if (url.origin !== base.origin || !(url.pathname + '/').startsWith(base.pathname)) return config;
+  // Read credentials at request time; never attach them to another origin/API.
+  const provided=config.headers.get('Authorization');
+  const token=typeof provided==='string'&&provided.trim()?provided.trim().replace(/^Bearer\s+/i,''):getToken();
+  if(token)config.headers.set('Authorization',`Bearer ${token}`);
   config.headers.set('Accept-Language', language);
   if (config.data && Object.getPrototypeOf(config.data) === Object.prototype)
     config.data = writeContent(config.data);

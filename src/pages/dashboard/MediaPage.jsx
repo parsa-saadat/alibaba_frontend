@@ -338,27 +338,7 @@ function MediaPage() {
           {translateText('پاسخ سرور: ')}
           <b dir="ltr">{denied}</b>
         </p>
-        <ul className="mx-auto mt-4 max-w-lg space-y-2 text-start text-xs leading-6 muted">
-          <li>
-            {translateText('۱. با ')}
-            <b>{translateText('حساب ادمین')}</b>
-            {translateText(' وارد شوید (در حالت دمو: شماره ')}
-            <b dir="ltr">09120000001</b>
-            {translateText(' و کد')} <b dir="ltr">123456</b>).
-          </li>
-          <li>
-            {translateText('۲. اگر بک‌اند واقعی را اجرا می‌کنید، فایل')}{' '}
-            <b dir="ltr">src/routes/storage/storage.route.js</b>
-            {translateText(' را از بسته‌ی دور ۷ جایگزین کنید؛ در نسخه‌ی قدیمی، مسیر ')}
-            <b dir="ltr">GET /storage</b>
-            {translateText(' توکن را بررسی نمی‌کرد و همیشه همین خطا را می‌داد. ')}
-          </li>
-          <li>
-            {translateText(
-              '۳. توکن شما منقضی شده باشد هم همین خطا را می‌گیرید؛ یک‌بار خارج و دوباره وارد شوید.',
-            )}
-          </li>
-        </ul>
+        <p className="mx-auto mt-4 max-w-lg text-xs leading-6 muted">{translateText('auth.adminAccessHelp')}</p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"

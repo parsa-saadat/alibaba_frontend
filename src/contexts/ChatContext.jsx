@@ -1,3 +1,4 @@
+import {getToken} from '../utils/helpers/storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
@@ -183,7 +184,7 @@ export function ChatProvider({ children }) {
 
   const openChat = useCallback(
     async (params) => {
-      if (!user?._id) {
+      if (!user?._id || !getToken()) {
         toast.warn(translateText('chat.loginRequired'));
         return null;
       }

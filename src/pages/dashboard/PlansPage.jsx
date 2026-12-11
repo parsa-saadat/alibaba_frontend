@@ -299,7 +299,7 @@ function PlansPage() {
 
     const features = {
       max_products: planForm.max_products === '' ? 50 : Number(planForm.max_products),
-      max_shops: planForm.max_shops === '' ? 1 : Number(planForm.max_shops),
+      
       max_images_per_product:
         planForm.max_images_per_product === '' ? 5 : Number(planForm.max_images_per_product),
     };
@@ -506,14 +506,6 @@ function PlansPage() {
             <UnitInput
               type="number"
               min={0}
-              unit={translateText('فروشگاه')}
-              placeholder={translateText('سقف فروشگاه')}
-              value={planForm.max_shops}
-              onChange={(e) => set('max_shops', e.target.value)}
-            />
-            <UnitInput
-              type="number"
-              min={0}
               unit={translateText('تصویر')}
               placeholder={translateText('هر محصول')}
               value={planForm.max_images_per_product}
@@ -678,11 +670,7 @@ function PlansPage() {
                       {faNum(pl.features?.max_products)}
                       {translateText(' محصول')}
                     </div>
-                    <div>
-                      {translateText('حداکثر فروشگاه: ')}
-                      {faNum(pl.features?.max_shops)}
-                      {translateText(' فروشگاه')}
-                    </div>
+
                     <div>
                       {translateText('تصویر هر محصول: ')}
                       {faNum(pl.features?.max_images_per_product)}

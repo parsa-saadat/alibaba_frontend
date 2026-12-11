@@ -65,8 +65,8 @@ function DashboardProductComponent({
       {(seller || store) && (
         <div className="grid grid-cols-1 gap-2 text-xs">
           <div className="card2 rounded-xl p-2.5 min-w-0">
-            <span className="muted block text-[10px]">{translateText('فروشگاه')}</span>
-            <b className="truncate block mt-0.5">{store?.name || product.store_name || '—'}</b>
+            <span className="muted block text-[10px]">{translateText('ad.advertiserName')}</span>
+            <b className="truncate block mt-0.5">{product.advertiser_name || '—'}</b>
             <span className="block mt-1">
               <TrustBadge
                 trust={knownTrust === TRUST.UNKNOWN ? null : knownTrust}
@@ -117,8 +117,8 @@ function DashboardProductComponent({
       </div>
       <div className="flex flex-wrap items-center gap-2 text-[11px]">
         <span className="chip !cursor-default !py-1 !px-2">
-          {translateText('موجودی: ')}
-          {toFa(product.stock ?? 0)}
+          {translateText('ad.minOrder') + ': '}
+          {toFa(product.min_order ?? 1)}
         </span>
         <span className="chip !cursor-default !py-1 !px-2">
           {translateText(status === 'ACTIVE' ? 'فعال' : 'غیرفعال')}

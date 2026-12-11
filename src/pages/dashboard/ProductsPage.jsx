@@ -43,15 +43,13 @@ function ProductsPage() {
         .get(`${API}${u}`, { ...authHeaders(), params })
         .then((r) => r.data.body?.data || r.data.body || [])
         .catch(() => []);
-    const [p, u, s, c] = await Promise.all([
+    const [p, u, c] = await Promise.all([
       get('/perm/products?limit=100', { search }),
       get('/user?limit=100'),
-      get('/perm/stores?limit=100'),
       get('/category?limit=100'),
     ]);
     setProducts(p);
     setUsers(u);
-    setStores(s);
     setCategories(flattenCategories(c));
     setLoading(false);
   }, [search]);
@@ -159,7 +157,7 @@ function ProductsPage() {
         </div>
         <Link
           to="/dashboard/products/create"
-          className="btn-primary !py-2.5 text-sm flex items-center gap-1.5"
+          className="btn-primary w-full sm:w-auto justify-center !py-2.5 text-sm flex items-center gap-1.5"
         >
           <Plus size={16} />
           {translateText(' افزودن محصول جدید ')}

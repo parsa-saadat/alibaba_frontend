@@ -11,8 +11,8 @@ import {
   MessageSquare,
   Phone,
   ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+  Sparkles } from
+'lucide-react';
 import PageHeroComponent from '../../components/common/PageHeroComponent';
 import ContactEmailScopeComponent from '../../components/contact/ContactEmailScopeComponent';
 import { SUPPORT_EMAIL, INFO_EMAIL } from '../../config/contact';
@@ -23,45 +23,45 @@ import ContactDepartmentsComponent from '../../components/contact/ContactDepartm
 import ContactFaqComponent from '../../components/contact/ContactFaqComponent';
 
 const STATS = [
-  {
-    icon: Clock3,
-    title: translateText('b2b.webSupport'),
-    desc: translateText('b2b.webSupportDesc'),
-  },
-  { icon: Headset, title: translateText('v20.siteHelp'), desc: translateText('v20.website') },
-  {
-    icon: MessageSquare,
-    title: translateText('v20.communication'),
-    desc: translateText('v20.platform'),
-  },
-];
+{
+  icon: Clock3,
+  title: translateText('b2b.webSupport'),
+  desc: translateText('b2b.webSupportDesc')
+},
+{ icon: Headset, title: translateText('v20.siteHelp'), desc: translateText('v20.website') },
+{
+  icon: MessageSquare,
+  title: translateText('v20.communication'),
+  desc: translateText('v20.platform')
+}];
+
 
 const DIRECT = [
-  {
-    icon: Mail,
-    label: translateText('v20.login'),
-    value: SUPPORT_EMAIL,
-    href: `mailto:${SUPPORT_EMAIL}`,
-  },
-  {
-    icon: Mail,
-    label: translateText('v20.errors'),
-    value: SUPPORT_EMAIL,
-    href: `mailto:${SUPPORT_EMAIL}`,
-  },
-  {
-    icon: Mail,
-    label: translateText('v21.infoTitle'),
-    value: INFO_EMAIL,
-    href: `mailto:${INFO_EMAIL}`,
-  },
-  {
-    icon: Mail,
-    label: translateText('v20.privacy'),
-    value: SUPPORT_EMAIL,
-    href: `mailto:${SUPPORT_EMAIL}`,
-  },
-];
+{
+  icon: Mail,
+  label: translateText('v20.login'),
+  value: SUPPORT_EMAIL,
+  href: `mailto:${SUPPORT_EMAIL}`
+},
+{
+  icon: Mail,
+  label: translateText('v20.errors'),
+  value: SUPPORT_EMAIL,
+  href: `mailto:${SUPPORT_EMAIL}`
+},
+{
+  icon: Mail,
+  label: translateText('v21.infoTitle'),
+  value: INFO_EMAIL,
+  href: `mailto:${INFO_EMAIL}`
+},
+{
+  icon: Mail,
+  label: translateText('v20.privacy'),
+  value: SUPPORT_EMAIL,
+  href: `mailto:${SUPPORT_EMAIL}`
+}];
+
 
 /*
  * صفحه‌ی «تماس با ما» — چیدمان دو ستونی مثل صفحه‌ی «درباره ما»:
@@ -78,28 +78,28 @@ function ContactPage() {
         description={translateText('b2b.contactIntro')}
         highlights={STATS.map((stat) => ({ icon: stat.icon, label: stat.title }))}
         actions={
-          <>
+        <>
             <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="btn-primary inline-flex items-center gap-2"
-            >
+            href={`mailto:${SUPPORT_EMAIL}`}
+            className="btn-primary inline-flex items-center gap-2">
+            
               <Mail size={16} />
               {translateText('v20.siteHelp')}
             </a>
             <a
-              href="#contact-form"
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-[var(--text)] transition-colors"
-              style={{
-                background: 'var(--card2)',
-                border: '1px solid var(--border)',
-              }}
-            >
+            href="#contact-form"
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-[var(--text)] transition-colors"
+            style={{
+              background: 'var(--card2)',
+              border: '1px solid var(--border)'
+            }}>
+            
               <MessageSquare size={16} />
               {translateText('ارسال پیام ')}
             </a>
           </>
-        }
-      />
+        } />
+      
 
       {/* کانال‌های ارتباطی — روی بنر می‌نشیند */}
       <div className="max-w-[1200px] mx-auto px-4 -mt-12 relative z-10">
@@ -118,8 +118,8 @@ function ContactPage() {
 
         <div
           id="contact-form"
-          className="grid items-start gap-4 scroll-mt-24 lg:grid-cols-[minmax(0,1fr)_360px]"
-        >
+          className="grid items-start gap-4 scroll-mt-24 lg:grid-cols-[minmax(0,1fr)_360px]">
+          
           <div className="min-w-0">
             <ContactFormComponent />
           </div>
@@ -138,12 +138,12 @@ function ContactPage() {
                     <li key={item.value + item.label}>
                       <a
                         href={item.href}
-                        className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--card2)]"
-                      >
+                        className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--card2)]">
+                        
                         <span
                           className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
-                          style={{ background: 'var(--card2)' }}
-                        >
+                          style={{ background: 'var(--card2)' }}>
+                          
                           <Icon size={14} className="text-accent" />
                         </span>
                         <span className="min-w-0">
@@ -153,8 +153,8 @@ function ContactPage() {
                           </b>
                         </span>
                       </a>
-                    </li>
-                  );
+                    </li>);
+
                 })}
               </ul>
             </div>
@@ -170,8 +170,8 @@ function ContactPage() {
               <div className="mt-3 space-y-2">
                 <Link
                   to="/terms/customers"
-                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-[var(--card2)]"
-                >
+                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-[var(--card2)]">
+                  
                   <span className="flex items-center gap-2">
                     <FileText size={14} className="text-accent" />
                     {translateText('قوانین و مقررات مشتریان ')}
@@ -180,24 +180,24 @@ function ContactPage() {
                 </Link>
                 <Link
                   to="/terms/buyers"
-                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-[var(--card2)]"
-                >
+                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-[var(--card2)]">
+                  
                   <span className="flex items-center gap-2">
                     <FileText size={14} className="text-accent" />
                     {translateText('قوانین خریداران ')}
                   </span>
                   <ChevronLeft size={14} className="logical-icon muted" />
                 </Link>
-                <Link
-                  to="/orders"
-                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs transition-colors hover:bg-[var(--card2)]"
-                >
-                  <span className="flex items-center gap-2">
-                    <MapPin size={14} className="text-accent" />
-                    {translateText('پیگیری سفارش‌های من ')}
-                  </span>
-                  <ChevronLeft size={14} className="logical-icon muted" />
-                </Link>
+                
+
+
+
+
+
+
+
+
+                
               </div>
             </div>
           </aside>
@@ -230,8 +230,8 @@ function ContactPage() {
           </div>
           <Link
             to="/about"
-            className="text-xs font-bold text-accent inline-flex items-center gap-1"
-          >
+            className="text-xs font-bold text-accent inline-flex items-center gap-1">
+            
             {translateText('درباره تیم ما ')}
             <ChevronLeft className="logical-icon" size={14} />
           </Link>
@@ -250,10 +250,10 @@ function ContactPage() {
           className="rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5"
           style={{
             background:
-              'linear-gradient(135deg, rgba(255,106,0,0.14), rgba(255,106,0,0.02)), var(--card)',
-            border: '1px solid color-mix(in srgb, var(--primary-color) 32%, transparent)',
-          }}
-        >
+            'linear-gradient(135deg, rgba(255,106,0,0.14), rgba(255,106,0,0.02)), var(--card)',
+            border: '1px solid color-mix(in srgb, var(--primary-color) 32%, transparent)'
+          }}>
+          
           <div>
             <h2 className="font-black text-lg">
               {translateText('هنوز جواب سوالتان را پیدا نکردید؟')}
@@ -263,23 +263,23 @@ function ContactPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="btn-primary inline-flex items-center gap-2"
-            >
+              className="btn-primary inline-flex items-center gap-2">
+              
               <Mail size={16} />
               {translateText('v20.siteHelp')}
             </a>
             <a
               href="mailto:info@geokala.ir"
               className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
-              style={{ border: '1px solid var(--border)', color: 'var(--text)' }}
-            >
+              style={{ border: '1px solid var(--border)', color: 'var(--text)' }}>
+              
               {translateText('b2b.emailAction')}
             </a>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 }
 
 export default ContactPage;

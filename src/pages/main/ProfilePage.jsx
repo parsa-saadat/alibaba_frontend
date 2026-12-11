@@ -30,7 +30,6 @@ import ImageLightboxComponent from '../../components/common/ImageLightboxCompone
 import { normalizePhoneNumber, validateAuthPhone } from '../../utils/validators/phone.validator';
 import { cardNumberValidator } from '../../utils/validators/card_number.validator';
 import { shebaNumberValidator } from '../../utils/validators/sheba_number.validator';
-import MyStoresSectionComponent from '../../components/profile/MyStoresSectionComponent';
 
 const API = import.meta.env.VITE_APP_API_URL || import.meta.env.VITE_API_URL || '/api';
 const MAX_IMAGE_MB = 5;
@@ -583,7 +582,6 @@ function ProfilePage() {
       </div>
 
       {/* ---------- فروشگاه‌های من و ظرفیت پلن ---------- */}
-      <MyStoresSectionComponent />
 
       {/* ---------- نشانی‌ها ---------- */}
       <div className="card rounded-3xl p-6">

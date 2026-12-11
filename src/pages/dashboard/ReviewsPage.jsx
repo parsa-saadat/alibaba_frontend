@@ -112,8 +112,8 @@ export default function ReviewsPage() {
         </div>
         <div className="review-filter-entities">
           {(canFilterAuthors
-            ? ['product_id', 'store_id', 'user_id']
-            : ['product_id', 'store_id']
+            ? ['product_id', 'user_id']
+            : ['product_id']
           ).map((key) => (
             <EntitySelect
               key={key}
@@ -125,9 +125,7 @@ export default function ReviewsPage() {
               endpoint={
                 key === 'product_id'
                   ? '/perm/products'
-                  : key === 'store_id'
-                    ? '/perm/stores'
-                    : canFilterAuthors
+                  : canFilterAuthors
                       ? '/user'
                       : null
               }
@@ -145,7 +143,7 @@ export default function ReviewsPage() {
             >
               <option value="">{t('reviews.all')}</option>
               <option value="product">{t('reviews.product')}</option>
-              <option value="store">{t('reviews.store')}</option>
+
             </select>
           </label>
           <label>

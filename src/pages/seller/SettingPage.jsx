@@ -384,7 +384,7 @@ function ActivePlanCard({ plan, loading, startAt, hasPlan }) {
         />
       </div>
 
-      {(f.max_products || f.max_shops || f.max_images_per_product) && (
+      {(f.max_products || f.max_images_per_product) && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
           {f.max_products ? (
             <span className="chip !cursor-default !py-1 !px-2.5 inline-flex items-center gap-1">
@@ -394,14 +394,7 @@ function ActivePlanCard({ plan, loading, startAt, hasPlan }) {
               {translateText(' محصول ')}
             </span>
           ) : null}
-          {f.max_shops ? (
-            <span className="chip !cursor-default !py-1 !px-2.5 inline-flex items-center gap-1">
-              <Store size={12} />
-              {translateText('تا ')}
-              {toFa(f.max_shops)}
-              {translateText(' فروشگاه ')}
-            </span>
-          ) : null}
+
           {f.max_images_per_product ? (
             <span className="chip !cursor-default !py-1 !px-2.5 inline-flex items-center gap-1">
               <ImageIcon size={12} />

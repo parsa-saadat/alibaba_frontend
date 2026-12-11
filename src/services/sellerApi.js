@@ -131,7 +131,7 @@ export const fetchStore = (storeId, { force = false } = {}) =>
     storeCache,
     storeInflight,
     getId(storeId),
-    () => publicGet(`${API}/store/${getId(storeId)}`),
+    () => publicGet(`${API}/public/seller/${getId(storeId)}`),
     force,
   );
 
@@ -140,7 +140,7 @@ export const fetchPublicUser = (userId, { force = false } = {}) =>
     userCache,
     userInflight,
     getId(userId),
-    () => publicGet(`${API}/user/${getId(userId)}`),
+    () => publicGet(`${API}/public/seller/${getId(userId)}`),
     force,
   );
 
@@ -177,7 +177,7 @@ export const fetchStoresIndex = ({ force = false } = {}) => {
     return Promise.resolve(storesIndexCache.value);
   if (storesIndexCache.promise) return storesIndexCache.promise;
 
-  storesIndexCache.promise = publicGet(`${API}/store?limit=100`)
+  storesIndexCache.promise = Promise.resolve([])
     .then((body) => {
       const list = Array.isArray(body) ? body : body?.data || [];
       const map = new Map();
@@ -279,127 +279,10 @@ const uniq = (list) => [...new Set(list.map((v) => String(v || '')).filter(Boole
 
 const statusOfError = (error) => error?.response?.status || error?.message || 'error';
 
-export const resolveSeller = async ({
-  storeId,
-  sellerId,
-  store: knownStore,
-  owner: knownOwner,
-  force = false,
-} = {}) => {
-  if (knownStore) primeSeller({ store: knownStore });
-  if (knownOwner) primeSeller({ owner: knownOwner });
-
-  const steps = [];
-
-  /*
-   * ---------- ۱) کاربرِ فروشنده، مستقیم ----------
-   * روی محصولِ لیست‌ها `seller_id` همیشه هست (بک‌اند آن را هنگام ساخت از
-   * store.user می‌گذارد)، پس سریع‌ترین مسیر یکی است: GET /user/:seller_id.
-   * قبلاً اول فروشگاه خوانده می‌شد؛ روی بک‌اند کند، ۲۴ کارت صفحه‌ی اصلی
-   * پشت صفِ درخواست‌ها می‌ماندند و نشان دیر یا هیچ‌وقت ظاهر نمی‌شد.
-   */
-  let store = knownStore || null;
-  const storeKey = getId(storeId) || getId(knownStore) || '';
-  const directSellerId = getId(sellerId);
-
-  let owner = knownOwner || null;
-  let ownerKey = '';
-  let source = knownOwner ? 'page' : '';
-
-  /* ---------- ۲) فروشگاه (و فروشنده‌ی داخل آن) ---------- */
-  if (!store && storeKey && (!owner || typeof asBool(owner?.seller_trust) !== 'boolean')) {
-    store = await fetchStore(storeKey, { force }).catch((error) => {
-      steps.push({ step: 'store', id: storeKey, error: statusOfError(error) });
-      return null;
-    });
-    if (store) steps.push({ step: 'store', id: storeKey, ok: true });
-  }
-
-  /* پشتیبان: از فهرست عمومی فروشگاه‌ها (اگر روت تکی جواب نداد) */
-  if (!store && storeKey && (!owner || typeof asBool(owner?.seller_trust) !== 'boolean')) {
-    const index = await fetchStoresIndex({ force }).catch(() => null);
-    const found = index?.get(storeKey) || null;
-    if (found) {
-      store = found;
-      steps.push({ step: 'stores-index', id: storeKey, ok: true });
-    }
-  }
-
-  const embeddedOwner =
-    objectOf(store?.user) || objectOf(store?.seller) || objectOf(store?.owner) || null;
-  if (!owner && embeddedOwner) {
-    owner = embeddedOwner;
-    source = 'store-embedded-user';
-  }
-
-  const candidates = store?.seller_profile_resolved
-    ? []
-    : uniq([sellerIdOfStore(store, ''), ...(storeKey ? [] : [directSellerId])]);
-
-  if (!owner || typeof asBool(owner?.seller_trust) !== 'boolean') {
-    for (const key of candidates) {
-      if (owner && getId(owner) === key && typeof asBool(owner?.seller_trust) === 'boolean') break;
-      const found = await fetchPublicUser(key, { force }).catch((error) => {
-        steps.push({ step: 'user', id: key, error: statusOfError(error) });
-        return null;
-      });
-      if (!found) continue;
-      owner = found;
-      ownerKey = key || ownerKey;
-      source = 'public-user';
-      steps.push({ step: 'user', id: key, ok: true, seller_trust: asBool(found.seller_trust) });
-      if (typeof asBool(found.seller_trust) === 'boolean') break;
-    }
-  }
-
-  /* ---------- ۳) پشتیبان: روت ادمین /seller/:id ---------- */
-  const publicHasSignal = typeof asBool(owner?.seller_trust) === 'boolean';
-  if (!publicHasSignal && !store?.seller_profile_resolved) {
-    for (const key of uniq([ownerKey, ...candidates]).slice(0, 2)) {
-      const adminRecord = await fetchAdminSeller(key, { force }).catch((error) => {
-        steps.push({ step: 'admin-seller', id: key, error: statusOfError(error) });
-        return null;
-      });
-      if (adminRecord && typeof asBool(adminRecord.seller_trust) === 'boolean') {
-        owner = { ...(owner || {}), ...adminRecord };
-        source = 'admin-seller';
-        steps.push({ step: 'admin-seller', id: key, ok: true });
-        break;
-      }
-    }
-  }
-
-  const result = {
-    store,
-    owner,
-    sellerId: getId(owner) || ownerKey || '',
-    trust: trustState(store, owner),
-    active: activeState(store, owner),
-    source: source || 'none',
-    steps,
-  };
-
-  /* برای عیب‌یابی: window.__sellerDebug در کنسول مرورگر */
-  try {
-    if (typeof window !== 'undefined') {
-      const log = (window.__sellerDebug = window.__sellerDebug || []);
-      log.push({
-        storeId: storeKey || '-',
-        sellerId: result.sellerId || '-',
-        trust: result.trust,
-        active: result.active,
-        source,
-        hasStore: Boolean(store),
-        hasOwner: Boolean(owner),
-        steps,
-      });
-      if (log.length > 60) log.shift();
-    }
-  } catch {
-    /* بی‌اهمیت */
-  }
-
-  return result;
+export const resolveSeller = async ({storeId,sellerId,owner:knownOwner,force=false}={}) => {
+ const id=getId(sellerId)||getId(knownOwner)||getId(storeId);
+ const owner=id?await fetchPublicUser(id,{force}).catch(()=>null):knownOwner||null;
+ return {store:null,owner,sellerId:getId(owner)||id,trust:trustState(null,owner),active:owner?true:null,source:'public-seller',steps:[]};
 };
 
 /*

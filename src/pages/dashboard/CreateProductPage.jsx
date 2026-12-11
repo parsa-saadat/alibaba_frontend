@@ -17,11 +17,9 @@ function CreateProductPage() {
 
   useEffect(() => {
     Promise.all([
-      axios.get(`${API}/perm/stores?limit=100`, authHeaders()).catch(() => null),
       axios.get(`${API}/category?limit=100`, authHeaders()).catch(() => null),
     ])
-      .then(([sRes, cRes]) => {
-        setStores(sRes?.data?.body?.data || sRes?.data?.body || []);
+      .then(([cRes]) => {
         setCategories(flattenCategories(cRes?.data?.body?.data || cRes?.data?.body || []));
       })
       .finally(() => setLoading(false));

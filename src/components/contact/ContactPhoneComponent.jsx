@@ -7,41 +7,41 @@ import { Clock3, Copy, Handshake, Headset, Mail, PackageSearch } from 'lucide-re
 
 // راه‌های ارتباطی — هر کارت یک کانال ارتباطی است
 const CHANNELS = [
-  {
-    icon: Headset,
-    title: translateText('v20.siteHelp'),
-    value: translateText('v20.login'),
-    hint: translateText('b2b.webSupportDesc'),
-    action: translateText('v20.formAction'),
-    anchor: '#contact-form',
-  },
-  {
-    icon: PackageSearch,
-    title: translateText('پیگیری سفارش'),
-    value: translateText('با کد سفارش، در بخش سفارش‌های من'),
-    hint: translateText('v20.termsShort'),
-    action: translateText('پیگیری سفارش'),
-    to: '/orders',
-  },
-  {
-    icon: Mail,
-    title: translateText('ایمیل'),
-    value: 'info@geokala.ir',
-    copy: 'info@geokala.ir',
-    href: 'mailto:info@geokala.ir',
-    hint: translateText('v20.noTime'),
-    action: translateText('ارسال ایمیل'),
-  },
-  {
-    icon: Handshake,
-    title: translateText('v20.privacy'),
-    value: SUPPORT_EMAIL,
-    copy: SUPPORT_EMAIL,
-    href: `mailto:${SUPPORT_EMAIL}`,
-    hint: translateText('v20.profileHelp'),
-    action: translateText('ارسال درخواست'),
-  },
-];
+{
+  icon: Headset,
+  title: translateText('v20.siteHelp'),
+  value: translateText('v20.login'),
+  hint: translateText('b2b.webSupportDesc'),
+  action: translateText('v20.formAction'),
+  anchor: '#contact-form'
+},
+
+
+
+
+
+
+
+
+{
+  icon: Mail,
+  title: translateText('ایمیل'),
+  value: 'info@geokala.ir',
+  copy: 'info@geokala.ir',
+  href: 'mailto:info@geokala.ir',
+  hint: translateText('v20.noTime'),
+  action: translateText('ارسال ایمیل')
+},
+{
+  icon: Handshake,
+  title: translateText('v20.privacy'),
+  value: SUPPORT_EMAIL,
+  copy: SUPPORT_EMAIL,
+  href: `mailto:${SUPPORT_EMAIL}`,
+  hint: translateText('v20.profileHelp'),
+  action: translateText('ارسال درخواست')
+}];
+
 
 function ContactPhoneComponent() {
   // کپی مقدار کارت در کلیپ‌بورد
@@ -61,61 +61,61 @@ function ContactPhoneComponent() {
         return (
           <div
             key={channel.title}
-            className="card rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-1"
-          >
+            className="card rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-1">
+            
             <div className="flex items-start justify-between gap-2">
               <span
                 className="w-11 h-11 rounded-xl grid place-items-center shrink-0"
-                style={{ background: 'rgba(255,106,0,0.14)', color: 'var(--primary-color)' }}
-              >
+                style={{ background: 'rgba(255,106,0,0.14)', color: 'var(--primary-color)' }}>
+                
                 <Icon size={21} />
               </span>
-              {channel.copy ? (
-                <button
-                  type="button"
-                  onClick={() => copyValue(channel.copy)}
-                  className="muted hover-accent transition-colors"
-                  aria-label={translateText('کپی')}
-                  title={translateText('کپی')}
-                >
+              {channel.copy ?
+              <button
+                type="button"
+                onClick={() => copyValue(channel.copy)}
+                className="muted hover-accent transition-colors"
+                aria-label={translateText('کپی')}
+                title={translateText('کپی')}>
+                
                   <Copy size={15} />
-                </button>
-              ) : null}
+                </button> :
+              null}
             </div>
 
             <b className="block mt-3 text-sm font-black">{channel.title}</b>
             <div className="text-sm mt-1 leading-6 break-words" dir="auto">
-              {channel.href ? (
-                <a href={channel.href} className="hover-accent transition-colors">
+              {channel.href ?
+              <a href={channel.href} className="hover-accent transition-colors">
                   {channel.value}
-                </a>
-              ) : (
-                channel.value
-              )}
+                </a> :
+
+              channel.value
+              }
             </div>
             <span className="flex items-center gap-1 text-[11px] muted mt-1 leading-5">
               <Clock3 size={12} />
               {channel.hint}
             </span>
 
-            {channel.href ? (
-              <a href={channel.href} className="inline-block mt-3 text-xs font-bold text-accent">
+            {channel.href ?
+            <a href={channel.href} className="inline-block mt-3 text-xs font-bold text-accent">
+                {channel.action}
+              </a> :
+            channel.to ?
+            <Link to={channel.to} className="mt-3 inline-block text-xs font-bold text-accent">
+                {channel.action}
+              </Link> :
+
+            <a href={channel.anchor} className="mt-3 inline-block text-xs font-bold text-accent">
                 {channel.action}
               </a>
-            ) : channel.to ? (
-              <Link to={channel.to} className="mt-3 inline-block text-xs font-bold text-accent">
-                {channel.action}
-              </Link>
-            ) : (
-              <a href={channel.anchor} className="mt-3 inline-block text-xs font-bold text-accent">
-                {channel.action}
-              </a>
-            )}
-          </div>
-        );
+            }
+          </div>);
+
       })}
-    </div>
-  );
+    </div>);
+
 }
 
 export default ContactPhoneComponent;

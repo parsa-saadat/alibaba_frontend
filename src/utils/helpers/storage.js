@@ -7,6 +7,7 @@
  */
 
 const memory = new Map();
+const removedKeys=new Set();
 
 const probe = () => {
   try {
@@ -23,13 +24,19 @@ const canUse = typeof window !== 'undefined' && probe();
 
 export const storage = {
   get(key) {
+    if(removedKeys.has(key)){try{if(canUse)window.localStorage.removeItem(key);}catch{}return null;}
     try {
-      return canUse ? window.localStorage.getItem(key) : (memory.get(key) ?? null);
+      if(!canUse)return memory.get(key)??null;
+      const value=window.localStorage.getItem(key);
+      if(value===null)memory.delete(key);else memory.set(key,value);
+      return value;
     } catch {
       return memory.get(key) ?? null;
     }
   },
   set(key, value) {
+    removedKeys.delete(key);
+    memory.set(key,String(value));
     try {
       if (canUse) window.localStorage.setItem(key, value);
       else memory.set(key, value);
@@ -38,6 +45,8 @@ export const storage = {
     }
   },
   remove(key) {
+    removedKeys.add(key);
+    memory.delete(key);
     try {
       if (canUse) window.localStorage.removeItem(key);
       else memory.delete(key);
@@ -47,7 +56,7 @@ export const storage = {
   },
 };
 
-export const getToken = () => storage.get('token');
+export const getToken = () => {const raw=storage.get('token');if(typeof raw!=='string')return '';let value=raw.trim();if(value.startsWith('\"'))try{const parsed=JSON.parse(value);if(typeof parsed==='string')value=parsed;}catch{}value=value.replace(/^Bearer\s+/i,'').trim();return ['null','undefined'].includes(value)?'':value;};
 
 export const getUser = () => {
   try {
@@ -67,7 +76,7 @@ export const clearAuth = () => {
   storage.remove('user');
 };
 
-export const authHeaders = () => ({ headers: { Authorization: getToken() } });
+export const authHeaders = () => {const token=getToken();return {headers:token?{Authorization:`Bearer ${token}`}:{}};};
 
 export const readList = (key) => {
   try {

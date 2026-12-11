@@ -1,3 +1,4 @@
+import {getToken} from '../../utils/helpers/storage';
 import LanguageSelector from '../common/locale/LanguageSelectorComponent';
 import { direction as i18nDirection } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
@@ -25,7 +26,7 @@ const SellerLayout = () => {
   const { user } = useShop();
   const { pathname } = useLocation();
 
-  if (!user) {
+  if (!user || !getToken()) {
     return (
       <GateCard
         icon={Store}

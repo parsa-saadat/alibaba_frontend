@@ -1,3 +1,6 @@
+import {Link} from 'react-router-dom';
+import StorageImage from '../common/StorageImageComponent';
+import {productImages,formatPrice,finalPrice} from '../../utils/helpers/format';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
@@ -49,6 +52,7 @@ const loadProduct = (id) => {
 
 function RecentlyViewedComponent({
   /* محصول جاری از فهرست حذف می‌شود (در صفحه‌ی محصول) */
+  compact = false,
   excludeId = '',
   limit = 8,
   title = translateText("اخیراً مشاهده کرده‌اید"),
@@ -121,6 +125,7 @@ function RecentlyViewedComponent({
       <Trash2 size={14} />{translateText("پاک کردن ")}</button>
   );
 
+  if(compact) return products.length ? <section className="mobile-marketplace-section recent-home-carousel" data-testid="recent-home-carousel"><h2 className="font-black">{title}</h2><p className="mobile-marketplace-section-description">{subtitle}</p><div className="mobile-marketplace-products mobile-category-carousel" role="region" tabIndex={0} aria-label={title}>{products.map(p=><Link to={`/product/${p._id}`} key={p._id} className="mobile-marketplace-product"><div className="mobile-marketplace-image"><StorageImage file={productImages(p)[0]} alt={p.name} compact className="w-full h-full object-contain"/></div><strong>{formatPrice(finalPrice(p),p.price?.currency)}</strong><span>{p.name}</span></Link>)}</div></section> : null;
   return (
     <div className={className}>
       <ProductScrollerComponent

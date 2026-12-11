@@ -2,7 +2,7 @@ import { t as translateText } from '../../../i18n/runtime.js';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { KeyRound } from 'lucide-react';
 import {
   validateAuthPhone,
@@ -19,7 +19,7 @@ function VerifyPage() {
   const { login } = useShop();
   const urlParams = new URLSearchParams(window.location.search);
   const phone = urlParams.get('phone');
-  const devCode = urlParams.get('code');
+  const devCode = useLocation().state?.devCode || '';
   const [code, setCode] = useState(devCode || '');
 
   function handleSubmit(e) {

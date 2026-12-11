@@ -19,7 +19,7 @@ import { formatNumber } from '../../i18n/runtime';
  * همین شل رندر می‌شوند تا نسخهٔ دومی از یک صفحه ساخته نشود.
  */
 const UserLayout = () => {
-  const { user, logout, cartCount, favorites } = useShop();
+  const { user, logout, favorites } = useShop();
   const { unread } = useChat();
   const [navOpen, setNavOpen] = useState(false);
 
@@ -36,26 +36,26 @@ const UserLayout = () => {
             <h1>{translateText('account.loginTitle')}</h1>
             <p>{translateText('account.loginText')}</p>
             <ul className="account-gateway-features">
-              {[[MessageSquare, 'chat.messages'], [ShoppingBag, 'account.orders'], [Heart, 'account.favorites']].map(([Icon, label]) => <li key={label}><Icon size={18} /><span>{translateText(label)}</span></li>)}
+              {[[MessageSquare, 'chat.messages'], [Heart, 'account.favorites']].map(([Icon, label]) => <li key={label}><Icon size={18} /><span>{translateText(label)}</span></li>)}
             </ul>
             <Link to="/auth/pre" className="btn-primary account-gateway-login">{translateText('ورود به حساب ')}<ArrowRight className="logical-icon" size={18} /></Link>
             <Link to="/" className="account-gateway-back">{translateText('account.backToSite')}</Link>
           </section>
         </main>
-      </div>
-    );
+      </div>);
+
   }
 
   const name = userDisplayName(user, '');
-  const workspaceLabel = ['admin','root'].includes(user.role) ? 'profile.adminBadge' : user.is_seller || user.role === 'seller' ? 'پنل فروشنده' : 'account.startSelling';
+  const workspaceLabel = ['admin', 'root'].includes(user.role) ? 'profile.adminBadge' : user.is_seller || user.role === 'seller' ? 'پنل فروشنده' : 'account.startSelling';
 
   return (
     <div dir={i18nDirection} className="user-panel account-shell-v38 min-h-screen flex flex-col">
-      <MobileSiteHeader onMenu={()=>setNavOpen(v=>!v)} expanded={navOpen}/>
+      <MobileSiteHeader onMenu={() => setNavOpen((v) => !v)} expanded={navOpen} />
       <header className="user-panel-bar">
         <div className="user-panel-bar-inner">
         <div className="user-panel-bar-start">
-          <button type="button" className="account-nav-toggle icon-control" aria-label={translateText('account.panelNavigation')} aria-expanded={navOpen} aria-controls="account-navigation" onClick={() => setNavOpen(value => !value)}><Menu size={20} /></button>
+          <button type="button" className="account-nav-toggle icon-control" aria-label={translateText('account.panelNavigation')} aria-expanded={navOpen} aria-controls="account-navigation" onClick={() => setNavOpen((value) => !value)}><Menu size={20} /></button>
           <Link to="/" className="user-panel-logo" aria-label={translateText('account.backToSite')}>
             <BrandLogoComponent variant="full" size="sm" />
           </Link>
@@ -73,10 +73,10 @@ const UserLayout = () => {
             <MessageSquare size={18} />
             {(unread.buyer_total ?? unread.total) > 0 ? <span className="user-panel-dot">{formatNumber(unread.buyer_total ?? unread.total)}</span> : null}
           </Link>
-          <Link to="/cart" className="user-panel-icon" aria-label={translateText('account.cart')} title={translateText('account.cart')} data-tooltip={translateText('account.cart')}>
-            <ShoppingBag size={18} />
-            {cartCount > 0 ? <span className="user-panel-dot">{formatNumber(cartCount)}</span> : null}
-          </Link>
+          
+
+
+            
           <Link to="/contact" className="user-panel-icon" aria-label={translateText('account.support')} title={translateText('account.support')} data-tooltip={translateText('account.support')}>
             <Headphones size={18} />
           </Link>
@@ -100,8 +100,8 @@ const UserLayout = () => {
       </div>
 
       <ChatDockComponent />
-    </div>
-  );
+    </div>);
+
 };
 
 export default UserLayout;

@@ -16,7 +16,7 @@ import { Loading } from '../../components/common/ScroolToTopComponent';
 import { getId } from '../../utils/helpers/response';
 import { flattenCategories } from '../../utils/helpers/categories';
 import PanelPageHeader from '../../components/panel/PanelPageHeaderComponent';
-import useStoreCapacity from '../../hooks/useStoreCapacity';
+import useStoreCapacity from '../../hooks/useListingCapacity';
 
 const API = import.meta.env.VITE_APP_API_URL || import.meta.env.VITE_API_URL || '/api';
 
@@ -45,13 +45,11 @@ function ProductsPage() {
         .get(`${API}${u}`, { ...authHeaders(), params })
         .then((r) => r.data.body?.data || r.data.body || [])
         .catch(() => []);
-    const [p, s, c] = await Promise.all([
+    const [p, c] = await Promise.all([
       get('/perm/products?limit=100', { search }),
-      get('/perm/stores?limit=50'),
       get('/category?limit=100'),
     ]);
     setProducts(p);
-    setStores(s);
     setCategories(flattenCategories(c));
     setLoading(false);
   }, [search]);
@@ -159,7 +157,7 @@ function ProductsPage() {
         {canAdd ? (
           <Link
             to="/seller/products/create"
-            className="btn-primary !py-2.5 text-sm flex items-center gap-1.5"
+            className="btn-primary w-full sm:w-auto justify-center !py-2.5 text-sm flex items-center gap-1.5"
           >
             <Plus size={16} />
             {translateText(' محصول جدید ')}
@@ -172,7 +170,7 @@ function ProductsPage() {
               toast.error(translateText('برای ساخت محصول باید پلن فعال داشته باشید'));
               navigate('/seller/plans');
             }}
-            className="btn-primary !py-2.5 text-sm flex items-center gap-1.5 disabled:opacity-60"
+            className="btn-primary w-full sm:w-auto justify-center !py-2.5 text-sm flex items-center gap-1.5 disabled:opacity-60"
             title={translateText('پلن فعال لازم است')}
           >
             <Plus size={16} />

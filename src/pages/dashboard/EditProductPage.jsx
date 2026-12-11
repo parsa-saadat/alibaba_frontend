@@ -23,12 +23,10 @@ function EditProductPage() {
         /* /perm/product تا کپی‌های غیرفعال/خصوصی (تکثیرشده) هم قابل ویرایش باشند */
         .get(`${API}/perm/product/${productId}?lang=all&currency=USD`, authHeaders())
         .catch(() => null),
-      axios.get(`${API}/perm/stores?limit=100`, authHeaders()).catch(() => null),
       axios.get(`${API}/category?limit=100`, authHeaders()).catch(() => null),
     ])
-      .then(([pRes, sRes, cRes]) => {
+      .then(([pRes, cRes]) => {
         setProduct(pRes?.data?.body || null);
-        setStores(sRes?.data?.body?.data || sRes?.data?.body || []);
         setCategories(flattenCategories(cRes?.data?.body?.data || cRes?.data?.body || []));
       })
       .finally(() => setLoading(false));

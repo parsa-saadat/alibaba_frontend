@@ -6,7 +6,7 @@ import { authHeaders } from '../../utils/helpers/storage';
 import ProductEditorComponent from '../../components/panel/ProductEditorComponent';
 import { Loading } from '../../components/common/ScroolToTopComponent';
 import { flattenCategories } from '../../utils/helpers/categories';
-import useStoreCapacity from '../../hooks/useStoreCapacity';
+import useStoreCapacity from '../../hooks/useListingCapacity';
 import PlanRequiredNotice from '../../components/panel/PlanRequiredNotice';
 
 const API = import.meta.env.VITE_APP_API_URL || import.meta.env.VITE_API_URL || '/api';
@@ -21,11 +21,9 @@ function CreateProductPage() {
 
   useEffect(() => {
     Promise.all([
-      axios.get(`${API}/perm/stores?limit=50`, authHeaders()).catch(() => null),
       axios.get(`${API}/category?limit=100`, authHeaders()).catch(() => null),
     ])
-      .then(([sRes, cRes]) => {
-        setStores(sRes?.data?.body?.data || sRes?.data?.body || []);
+      .then(([cRes]) => {
         setCategories(flattenCategories(cRes?.data?.body?.data || cRes?.data?.body || []));
       })
       .finally(() => setLoading(false));

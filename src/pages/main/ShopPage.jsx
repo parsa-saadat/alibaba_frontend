@@ -1278,7 +1278,7 @@ function ShopPage() {
       else params.delete(key);
     });
 
-    /* ---------- تب تأمین‌کنندگان: GET /product/stores ---------- */
+    /* ---------- تب تأمین‌کنندگان: GET /product/sellers ---------- */
     if (isSuppliers) {
       const query = (params.get('name') || '').trim();
       params.delete('name');
@@ -1294,7 +1294,7 @@ function ShopPage() {
       setError('');
 
       axios
-        .get(`${API}/product/stores?${params}`, { signal: controller.signal, timeout: 15000 })
+        .get(`${API}/product/sellers?${params}`, { signal: controller.signal, timeout: 15000 })
         .then((response) => {
           if (response.data?.success === false) throw new Error(response.data.message);
           const body = getBody(response);

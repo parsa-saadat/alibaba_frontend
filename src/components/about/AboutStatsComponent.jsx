@@ -25,7 +25,7 @@ function AboutStatsComponent() {
 
     Promise.allSettled([
       axios.get(`${API}/product`, { params: { limit: 1, page: 1 }, signal: controller.signal }),
-      axios.get(`${API}/store`, { params: { limit: 1, page: 1 }, signal: controller.signal }),
+      axios.get(`${API}/public/sellers/stats`, { params: { limit: 1, page: 1 }, signal: controller.signal }),
       axios.get(`${API}/category`, { params: { limit: 100, page: 1 }, signal: controller.signal }),
     ]).then((results) => {
       if (controller.signal.aborted) return;

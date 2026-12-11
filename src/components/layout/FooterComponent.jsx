@@ -23,8 +23,8 @@ import {
   ShieldCheck,
   Store,
   Tablet,
-  Truck,
-} from 'lucide-react';
+  Truck } from
+'lucide-react';
 import BrandLogoComponent from '../common/BrandLogoComponent';
 import { fetchCategories } from '../../utils/helpers/categories';
 import { getId } from '../../utils/helpers/response';
@@ -36,80 +36,80 @@ import { getId } from '../../utils/helpers/response';
 const CATEGORY_ICONS = [Satellite, Crosshair, Camera, Tablet, Ruler, Package];
 
 const FALLBACK_CATEGORIES = [
-  translateText('جی‌پی‌اس ایستگاهی (RTK)'),
-  translateText('دوربین نقشه‌برداری'),
-  translateText('توتال استیشن'),
-  translateText('کنترولر و دیتالاگر'),
-  translateText('متر و اسکنر لیزری'),
-  translateText('لوازم جانبی نقشه‌برداری'),
-];
+translateText('جی‌پی‌اس ایستگاهی (RTK)'),
+translateText('دوربین نقشه‌برداری'),
+translateText('توتال استیشن'),
+translateText('کنترولر و دیتالاگر'),
+translateText('متر و اسکنر لیزری'),
+translateText('لوازم جانبی نقشه‌برداری')];
+
 
 const LINK_COLUMNS = [
-  {
-    title: translateText('خرید و سفارش'),
-    items: [
-      { label: translateText('همه محصولات'), to: '/products' },
-      { label: translateText('تخفیف‌های فعال'), to: '/products?discount=true' },
-      { label: translateText('سبد خرید'), to: '/cart' },
-      { label: translateText('لیست علاقه‌مندی'), to: '/account/saved' },
-      { label: translateText('مقایسه محصولات'), to: '/compare' },
-      { label: translateText('پیگیری سفارش‌ها'), to: '/orders' },
-    ],
-  },
-  {
-    title: translateText('فروش در ژئوکالا'),
-    items: [
-      { label: translateText('شروع فروش'), to: '/seller' },
-      { label: translateText('پنل فروشنده'), to: '/seller' },
-      { label: translateText('پلن‌ها و تعرفه'), to: '/seller/plans' },
-      { label: translateText('راهنمای فروش'), to: '/guide/selling' },
-      { label: translateText('قوانین فروشندگان'), to: '/terms/sellers' },
-    ],
-  },
-  {
-    title: translateText('راهنما و پشتیبانی'),
-    items: [
-      { label: translateText('تماس با ما'), to: '/contact' },
-      { label: translateText('درباره ژئوکالا'), to: '/about' },
-      { label: translateText('راهنمای خرید'), to: '/guide/buying' },
-      { label: translateText('سوالات متداول'), to: '/contact#faq' },
-      { label: translateText('قوانین مشتریان'), to: '/terms/customers' },
-      { label: translateText('قوانین خریداران'), to: '/terms/buyers' },
-      { label: translateText('حریم خصوصی'), to: '/privacy' },
-    ],
-  },
-];
+{
+  title: translateText('همه محصولات'),
+  items: [
+  { label: translateText('همه محصولات'), to: '/products' },
+  { label: translateText('تخفیف‌های فعال'), to: '/products?discount=true' },
+
+  { label: translateText('لیست علاقه‌مندی'), to: '/account/saved' },
+  { label: translateText('مقایسه محصولات'), to: '/compare' }]
+
+
+},
+{
+  title: translateText('فروش در ژئوکالا'),
+  items: [
+  { label: translateText('شروع فروش'), to: '/seller' },
+  { label: translateText('پنل فروشنده'), to: '/seller' },
+  { label: translateText('پلن‌ها و تعرفه'), to: '/seller/plans' },
+  { label: translateText('راهنمای فروش'), to: '/guide/selling' },
+  { label: translateText('قوانین فروشندگان'), to: '/terms/sellers' }]
+
+},
+{
+  title: translateText('راهنما و پشتیبانی'),
+  items: [
+  { label: translateText('تماس با ما'), to: '/contact' },
+  { label: translateText('درباره ژئوکالا'), to: '/about' },
+  { label: translateText('راهنمای خرید'), to: '/guide/buying' },
+  { label: translateText('سوالات متداول'), to: '/contact#faq' },
+  { label: translateText('قوانین مشتریان'), to: '/terms/customers' },
+  { label: translateText('قوانین خریداران'), to: '/terms/buyers' },
+  { label: translateText('حریم خصوصی'), to: '/privacy' }]
+
+}];
+
 
 const STATS = [
-  { value: 'B2B', label: translateText('v20.platform') },
-  { value: translateText('v20.four'), label: translateText('v20.languages') },
-  { value: translateText('v20.website'), label: translateText('b2b.webSupport') },
-];
+{ value: 'B2B', label: translateText('v20.platform') },
+{ value: translateText('v20.four'), label: translateText('v20.languages') },
+{ value: translateText('v20.website'), label: translateText('b2b.webSupport') }];
+
 
 const TRUST_ITEMS = [
-  { icon: Truck, title: translateText('b2b.sellers'), desc: translateText('b2b.sellersDesc') },
-  {
-    icon: ShieldCheck,
-    title: translateText('b2b.compare'),
-    desc: translateText('b2b.compareDesc'),
-  },
-  {
-    icon: CreditCard,
-    title: translateText('b2b.multilingual'),
-    desc: translateText('b2b.multilingualDesc'),
-  },
-  {
-    icon: Headset,
-    title: translateText('b2b.webSupport'),
-    desc: translateText('v20.supportShort'),
-  },
-];
+{ icon: Truck, title: translateText('b2b.sellers'), desc: translateText('b2b.sellersDesc') },
+{
+  icon: ShieldCheck,
+  title: translateText('b2b.compare'),
+  desc: translateText('b2b.compareDesc')
+},
+{
+  icon: CreditCard,
+  title: translateText('b2b.multilingual'),
+  desc: translateText('b2b.multilingualDesc')
+},
+{
+  icon: Headset,
+  title: translateText('b2b.webSupport'),
+  desc: translateText('v20.supportShort')
+}];
+
 
 const CONTACTS = [
-  { icon: Mail, text: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
-  { icon: Mail, text: INFO_EMAIL, href: `mailto:${INFO_EMAIL}` },
-  { icon: Mail, text: translateText('v20.siteHelp'), href: '/contact' },
-];
+{ icon: Mail, text: SUPPORT_EMAIL, href: `mailto:${SUPPORT_EMAIL}` },
+{ icon: Mail, text: INFO_EMAIL, href: `mailto:${INFO_EMAIL}` },
+{ icon: Mail, text: translateText('v20.siteHelp'), href: '/contact' }];
+
 
 /* ------------------------------------------------------------------ */
 /* کامپوننت‌های کمکی                                                   */
@@ -125,50 +125,50 @@ function FooterSection({ title, icon: Icon, items, defaultOpen = false }) {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 py-4 text-start lg:pointer-events-none lg:mb-4 lg:py-0"
-      >
+        className="flex w-full items-center justify-between gap-2 py-4 text-start lg:pointer-events-none lg:mb-4 lg:py-0">
+        
         <span className="flex items-center gap-2 text-sm font-extrabold text-[var(--text)]">
           {Icon && <Icon size={16} style={{ color: 'var(--primary-color)' }} />}
           {title}
         </span>
         <ChevronDown
           size={16}
-          className={`text-[var(--muted)] transition-transform duration-300 lg:hidden ${open ? 'rotate-180' : ''}`}
-        />
+          className={`text-[var(--muted)] transition-transform duration-300 lg:hidden ${open ? 'rotate-180' : ''}`} />
+        
       </button>
 
       <div
         className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:visible lg:max-h-none lg:opacity-100 ${
-          open ? 'max-h-[600px] opacity-100' : 'invisible max-h-0 opacity-0'
-        }`}
-      >
+        open ? 'max-h-[600px] opacity-100' : 'invisible max-h-0 opacity-0'}`
+        }>
+        
         <ul className="space-y-1 pb-4 lg:pb-0">
-          {items.map((item, index) => (
-            <li key={`${item.to}-${index}`}>
+          {items.map((item, index) =>
+          <li key={`${item.to}-${index}`}>
               <Link
-                to={item.to}
-                className="group flex items-center gap-2 py-1 text-[0.82rem] text-[var(--muted)] transition-colors hover:text-[var(--accent-text)]"
-              >
-                {item.Icon ? (
-                  <item.Icon
-                    size={14}
-                    className="shrink-0"
-                    style={{ color: 'var(--primary-color)' }}
-                  />
-                ) : (
-                  <span
-                    className="h-px w-2 shrink-0 transition-all duration-200 group-hover:w-4"
-                    style={{ background: 'var(--primary-color)' }}
-                  />
-                )}
+              to={item.to}
+              className="group flex items-center gap-2 py-1 text-[0.82rem] text-[var(--muted)] transition-colors hover:text-[var(--accent-text)]">
+              
+                {item.Icon ?
+              <item.Icon
+                size={14}
+                className="shrink-0"
+                style={{ color: 'var(--primary-color)' }} /> :
+
+
+              <span
+                className="h-px w-2 shrink-0 transition-all duration-200 group-hover:w-4"
+                style={{ background: 'var(--primary-color)' }} />
+
+              }
                 <span className="truncate">{item.label}</span>
               </Link>
             </li>
-          ))}
+          )}
         </ul>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
 function FooterComponent() {
@@ -176,12 +176,12 @@ function FooterComponent() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchCategories(controller.signal)
-      .then((rows) => {
-        if (!Array.isArray(rows)) return;
-        setCategories(rows.filter((row) => getId(row)).slice(0, 6));
-      })
-      .catch(() => setCategories([]));
+    fetchCategories(controller.signal).
+    then((rows) => {
+      if (!Array.isArray(rows)) return;
+      setCategories(rows.filter((row) => getId(row)).slice(0, 6));
+    }).
+    catch(() => setCategories([]));
     return () => controller.abort();
   }, []);
 
@@ -190,13 +190,13 @@ function FooterComponent() {
       return FALLBACK_CATEGORIES.map((name, i) => ({
         label: name,
         to: '/products',
-        Icon: CATEGORY_ICONS[i % CATEGORY_ICONS.length],
+        Icon: CATEGORY_ICONS[i % CATEGORY_ICONS.length]
       }));
     }
     return categories.map((category, i) => ({
       label: category.name || translateText('دسته‌بندی'),
       to: `/products?category_id=${getId(category)}`,
-      Icon: CATEGORY_ICONS[i % CATEGORY_ICONS.length],
+      Icon: CATEGORY_ICONS[i % CATEGORY_ICONS.length]
     }));
   }, [categories]);
 
@@ -205,19 +205,19 @@ function FooterComponent() {
   return (
     <footer
       className="site-footer relative mt-16 overflow-x-clip pt-8 text-[var(--text)]"
-      style={{ background: 'linear-gradient(180deg, var(--card) 0%, var(--bg) 100%)' }}
-    >
+      style={{ background: 'linear-gradient(180deg, var(--card) 0%, var(--bg) 100%)' }}>
+      
       {/* درخشش‌های تزئینی */}
       <div
         aria-hidden
         className="pointer-events-none absolute -start-32 -top-32 h-72 w-72 rounded-full blur-3xl"
-        style={{ background: 'rgba(255,106,0,0.10)' }}
-      />
+        style={{ background: 'rgba(255,106,0,0.10)' }} />
+      
       <div
         aria-hidden
         className="pointer-events-none absolute -end-40 bottom-0 h-96 w-96 rounded-full blur-3xl"
-        style={{ background: 'rgba(255,106,0,0.12)' }}
-      />
+        style={{ background: 'rgba(255,106,0,0.12)' }} />
+      
 
       <div className="relative mx-auto site-width max-w-[1440px] px-4 sm:px-6">
         {/* کارت دعوت: خبرنامه و فروشندگان */}
@@ -225,15 +225,15 @@ function FooterComponent() {
           className="flex flex-col gap-6 rounded-3xl p-5 sm:p-6 lg:p-8"
           style={{
             background: 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%)',
-            color: 'var(--on-primary)',
-          }}
-        >
+            color: 'var(--on-primary)'
+          }}>
+          
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-white/25 p-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <span
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                style={{ background: 'var(--charcoal)', color: 'var(--brand-orange)' }}
-              >
+                style={{ background: 'var(--charcoal)', color: 'var(--brand-orange)' }}>
+                
                 <Store size={20} />
               </span>
               <div>
@@ -246,8 +246,8 @@ function FooterComponent() {
             <Link
               to="/seller"
               className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold transition hover:-translate-y-0.5"
-              style={{ color: 'var(--charcoal)' }}
-            >
+              style={{ color: 'var(--charcoal)' }}>
+              
               {translateText('شروع فروش ')}
               <ArrowLeft size={16} />
             </Link>
@@ -261,12 +261,12 @@ function FooterComponent() {
             return (
               <div
                 key={item.title}
-                className="flex items-center gap-3 rounded-2xl bg-[var(--card2)] p-3 ring-1 ring-[var(--border)] transition hover:bg-[var(--card)]"
-              >
+                className="flex items-center gap-3 rounded-2xl bg-[var(--card2)] p-3 ring-1 ring-[var(--border)] transition hover:bg-[var(--card)]">
+                
                 <span
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
-                  style={{ background: 'rgba(255,106,0,0.12)', color: 'var(--primary-color)' }}
-                >
+                  style={{ background: 'rgba(255,106,0,0.12)', color: 'var(--primary-color)' }}>
+                  
                   <Icon size={20} />
                 </span>
                 <div className="min-w-0">
@@ -275,8 +275,8 @@ function FooterComponent() {
                     {item.desc}
                   </span>
                 </div>
-              </div>
-            );
+              </div>);
+
           })}
         </div>
 
@@ -295,17 +295,17 @@ function FooterComponent() {
 
             {/* آمار */}
             <div className="mt-6 grid max-w-sm grid-cols-3 gap-2">
-              {STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl bg-[var(--card2)] px-2 py-3 text-center ring-1 ring-[var(--border)]"
-                >
+              {STATS.map((stat) =>
+              <div
+                key={stat.label}
+                className="rounded-xl bg-[var(--card2)] px-2 py-3 text-center ring-1 ring-[var(--border)]">
+                
                   <b className="block text-sm font-black" style={{ color: 'var(--primary-color)' }}>
                     {stat.value}
                   </b>
                   <span className="text-[10px] text-[var(--muted)]">{stat.label}</span>
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
@@ -314,16 +314,16 @@ function FooterComponent() {
             <FooterSection
               title={translateText('دسته‌بندی‌ها')}
               items={categoryItems}
-              defaultOpen
-            />
+              defaultOpen />
+            
           </div>
 
           {/* ستون‌های ثابت */}
-          {LINK_COLUMNS.map((column) => (
-            <div key={column.title} className="lg:col-span-2">
+          {LINK_COLUMNS.map((column) =>
+          <div key={column.title} className="lg:col-span-2">
               <FooterSection title={column.title} items={column.items} />
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -333,26 +333,26 @@ function FooterComponent() {
           <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-2">
             {CONTACTS.map((c) => {
               const Icon = c.icon;
-              const content = (
-                <>
+              const content =
+              <>
                   <Icon size={14} className="shrink-0" style={{ color: 'var(--primary-color)' }} />
                   <span className="text-xs text-[var(--muted)]">{c.text}</span>
-                </>
-              );
+                </>;
+
               return (
                 <li key={c.text}>
-                  {c.href ? (
-                    <a
-                      href={c.href}
-                      className="flex items-center gap-2 transition-colors hover:text-[var(--accent-text)]"
-                    >
+                  {c.href ?
+                  <a
+                    href={c.href}
+                    className="flex items-center gap-2 transition-colors hover:text-[var(--accent-text)]">
+                    
                       {content}
-                    </a>
-                  ) : (
-                    <span className="flex items-center gap-2">{content}</span>
-                  )}
-                </li>
-              );
+                    </a> :
+
+                  <span className="flex items-center gap-2">{content}</span>
+                  }
+                </li>);
+
             })}
           </ul>
 
@@ -390,8 +390,8 @@ function FooterComponent() {
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]"
-            >
+              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-text)]">
+              
               {translateText('بازگشت به بالا ')}
               <ArrowUp size={12} />
             </button>
@@ -399,22 +399,22 @@ function FooterComponent() {
 
           <div className="flex flex-wrap items-center justify-center gap-2">
             {[
-              translateText('v20.profiles'),
-              translateText('b2b.compare'),
-              translateText('v20.website'),
-            ].map((gateway) => (
-              <span
-                key={gateway}
-                className="rounded-lg border border-[var(--border)] bg-[var(--card2)] px-2.5 py-1 text-[10px] text-[var(--text)]"
-              >
+            translateText('v20.profiles'),
+            translateText('b2b.compare'),
+            translateText('v20.website')].
+            map((gateway) =>
+            <span
+              key={gateway}
+              className="rounded-lg border border-[var(--border)] bg-[var(--card2)] px-2.5 py-1 text-[10px] text-[var(--text)]">
+              
                 {gateway}
               </span>
-            ))}
+            )}
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
 
 export default FooterComponent;

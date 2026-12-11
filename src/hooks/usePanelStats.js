@@ -6,7 +6,6 @@ import { authHeaders } from '../utils/helpers/storage';
 const paths = {
   store: '/store/stats',
   product: '/product/stats',
-  order: '/order/stats',
   user: '/user/stats',
   seller: '/seller/stats',
   category: '/category/stats',

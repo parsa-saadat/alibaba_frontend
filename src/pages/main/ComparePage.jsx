@@ -1,3 +1,4 @@
+import { formatWarranty } from '../../utils/helpers/warranty';
 import { localizedField, readContent } from '../../i18n/content-fields';
 import { direction } from '../../i18n/runtime.js';
 import { t as translateText } from '../../i18n/runtime.js';
@@ -41,13 +42,7 @@ const priceOf = (product) => {
   return Number.isFinite(value) && value > 0 ? value : Infinity;
 };
 
-const stockOf = (product) => {
-  if (product?.stock_status === 'OUT_OF_STOCK') return 0;
-  const raw = product?.stock;
-  if (raw == null || raw === '') return null;
-  const value = Number(raw);
-  return Number.isFinite(value) ? value : null;
-};
+const stockOf = p => p?.min_order ?? 1;
 
 /* ردیف‌های جدول: هر گروه عنوان دارد و مقدار هر ستون با یک تابع ساخته می‌شود */
 const GROUPS = [
@@ -85,7 +80,7 @@ const GROUPS = [
           ),
       },
       {
-        label: translateText('موجودی'),
+        label: translateText('ad.minOrder'),
         render: (p) => {
           const stock = stockOf(p);
           if (stock === 0)
@@ -106,7 +101,7 @@ const GROUPS = [
       },
       {
         label: translateText('گارانتی'),
-        render: (p) => (p.warranty ? translateText('دارد') : translateText('ندارد')),
+        render: (p) => formatWarranty(p.warranty),
       },
       { label: translateText('ابعاد'), render: (p) => formatDimensions(p.dimensions) || '—' },
       { label: translateText('وزن'), render: (p) => formatWeight(p.weight) || '—' },
@@ -116,23 +111,8 @@ const GROUPS = [
     title: translateText('فروشنده'),
     rows: [
       {
-        label: translateText('فروشگاه'),
-        render: (p, seller) => {
-          const name = localizedField(seller?.store?.name) || localizedField(p.store_name) || '';
-          const storeId = seller?.store?._id || seller?.store?.id || p.store_id;
-          if (!name && !storeId) return <span className="muted">—</span>;
-          return storeId ? (
-            <Link
-              to={`/store/${storeId}`}
-              className="inline-flex items-center gap-1 hover:underline"
-            >
-              <Store size={13} className="muted" />
-              {name || translateText('صفحه فروشگاه')}
-            </Link>
-          ) : (
-            name
-          );
-        },
+        label: translateText('ad.sellerProfile'),
+        render: (p,seller) => <Link to={`/seller-profile/${p.seller_id}`}>{translateText('ad.sellerProfile')}</Link>,
       },
       {
         label: translateText('نشان اعتماد'),
