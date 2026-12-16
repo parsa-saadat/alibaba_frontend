@@ -11,7 +11,7 @@ const removedKeys=new Set();
 
 const probe = () => {
   try {
-    const key = '__geokala_probe__';
+    const key = '__geocala_probe__';
     window.localStorage.setItem(key, '1');
     window.localStorage.removeItem(key);
     return true;

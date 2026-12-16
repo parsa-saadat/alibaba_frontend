@@ -104,7 +104,7 @@ function ChatComposerComponent({
         <div className="chat-attachments">
           {images.map((id) => (
             <div key={id} className="chat-attachment">
-              <StorageImageComponent file={id} alt={translateText('chat.imageAlt')} compact className="h-full w-full object-cover" />
+              <StorageImageComponent file={id} alt={translateText('chat.imageAlt')} compact className="h-full w-full object-contain" />
               <button
                 type="button"
                 className="chat-attachment-remove icon-control"

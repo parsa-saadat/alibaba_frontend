@@ -1,6 +1,6 @@
 import React from 'react';
 import { t as translateText } from '../../i18n/runtime.js';
-import { Loader2, MessageCircle } from 'lucide-react';
+import { Loader2, MessageCircle, Phone } from 'lucide-react';
 import { useChat } from '../../contexts/ChatContext';
 import { getId } from '../../utils/helpers/response';
 
@@ -8,10 +8,11 @@ import { getId } from '../../utils/helpers/response';
  * دکمهٔ «Chat now» که روی همهٔ صفحه‌های محصول، صفحهٔ فروشگاه و کارت تأمین‌کننده
  * دیده می‌شود. گفتگو را با همان محصول به‌عنوان پین باز می‌کند.
  */
-function ChatNowButton({ seller_id, product_id, store_id, variant = 'outline', className = '', label }) {
+function ChatNowButton({ seller_id, product_id, store_id, variant = 'outline', className = '', label, contact_phone = '' }) {
   const { openChat, dock } = useChat();
   const sellerId = getId(seller_id);
-  if (!sellerId) return null;
+  const phone = String(contact_phone || '').trim();
+  if (!sellerId && !phone) return null;
 
   const busy = dock.busy;
 
@@ -30,9 +31,10 @@ function ChatNowButton({ seller_id, product_id, store_id, variant = 'outline', c
         : 'chat-now';
 
   return (
-    <button
+    <span className={`seller-contact-actions ${className}`.trim()}>
+    {sellerId && <button
       type="button"
-      className={`${base} ${className}`.trim()}
+      className={base}
       onClick={open}
       disabled={busy}
       aria-label={label || translateText('chat.chatNow')}
@@ -40,7 +42,10 @@ function ChatNowButton({ seller_id, product_id, store_id, variant = 'outline', c
     >
       {busy ? <Loader2 size={16} className="animate-spin" /> : <MessageCircle size={16} />}
       <span>{label || translateText('chat.chatNow')}</span>
-    </button>
+    </button>}
+    {phone && <a className="call-seller" href={`tel:${phone}`} aria-label={translateText('ad.callSeller')} title={translateText('ad.callSeller')}><Phone size={16}/><span>{translateText('ad.callSeller')}</span></a>}
+    {!phone && <button type="button" className="call-seller" disabled title={translateText('ad.phoneRequired')}><Phone size={16}/><span>{translateText('ad.callSeller')}</span></button>}
+    </span>
   );
 }
 

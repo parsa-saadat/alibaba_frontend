@@ -254,7 +254,7 @@ function CategoryShowcase({ category, products, loading }) {
                   file={productImages(p)[0]}
                   alt={p.name}
                   compact
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-500 "
                 />
               </div>
               <span className="mt-2 min-h-8 text-xs font-bold leading-4 line-clamp-2 break-words">

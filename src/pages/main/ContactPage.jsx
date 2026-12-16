@@ -269,7 +269,7 @@ function ContactPage() {
               {translateText('v20.siteHelp')}
             </a>
             <a
-              href="mailto:info@geokala.ir"
+              href="mailto:info@geocala.ir"
               className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
               style={{ border: '1px solid var(--border)', color: 'var(--text)' }}>
               

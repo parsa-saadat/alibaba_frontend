@@ -283,7 +283,7 @@ function ProductSearchBox({ variant = 'compact', placeholder, compact = false })
                     file={productImages(product)[0]}
                     alt={product.name}
                     compact
-                    className="w-12 h-12 rounded-xl object-cover shrink-0"
+                    className="w-12 h-12 rounded-xl object-contain shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="font-bold text-sm truncate">{product.name}</div>

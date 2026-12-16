@@ -104,7 +104,7 @@ function ImageUploadSlot({ label, fileId, uploading, error, onPick, onRemove, on
           <StorageImageComponent
             file={fileId}
             alt={label}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             onZoom={(f, a) => onZoom({ file: f, alt: a })}
           />
           <div className="absolute top-2 start-2 flex gap-1">

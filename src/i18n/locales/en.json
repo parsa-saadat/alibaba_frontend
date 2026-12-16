@@ -563,7 +563,7 @@
   "بعدی": "Next",
   "بعدی ": "Next ",
   "بفروش و ارسال کن": "Sell and ship",
-  "بله. برای خرید چنددستگاهی یا خرید پروژه‌ای، از دکمه «درخواست پیش‌فاکتور» در صفحه محصول استفاده کنید یا با تیم فروش به نشانی sales@geokala.ir در تماس باشید.": "Yes For multi-device purchase or project purchase, use the \"Pre-invoice request\" button on the product page or contact the sales team at sales@GeoCala.ir.",
+  "بله. برای خرید چنددستگاهی یا خرید پروژه‌ای، از دکمه «درخواست پیش‌فاکتور» در صفحه محصول استفاده کنید یا با تیم فروش به نشانی sales@geocala.ir در تماس باشید.": "Yes For multi-device purchase or project purchase, use the \"Pre-invoice request\" button on the product page or contact the sales team at sales@GeoCala.ir.",
   "بله. تجهیزات از مسیر واردات رسمی شرکت بازرگانی فناوری سران ماهان آسیا تأمین می‌شوند؛ سریال و مدارک گارانتی همراه کالا ارائه می‌شود و اصالت کالا در فاکتور قید می‌گردد.": "Yes The equipment is supplied through the official import route of Saran Mahan Asia Technology Trading Company; Serial and warranty documents are provided with the product and the originality of the product is stated in the invoice.",
   "بله. کارشناس فنی ما بر اساس نوع پروژه (نقشه‌برداری ثبتی، راه و شهرسازی، معدن، کشاورزی دقیق) مدل مناسب را پیشنهاد می‌دهد. کافی است با شعبه تهران یا مازندران تماس بگیرید یا فرم همین صفحه را پر کنید.": "Yes Our technical expert suggests the appropriate model based on the type of project (registered mapping, road and urban development, mining, precision agriculture). Just call Tehran or Mazandaran branch or fill out the form on this page.",
   "بله، حذف کن": "Yes, delete it",
@@ -2732,5 +2732,8 @@
   "account.latestUnread": "Latest unread messages",
   "account.noUnread": "You are all caught up",
   "ad.invalidFields": "Please complete or correct these fields",
-  "ad.legacyContact": "This older listing has no contact details. You may keep them unchanged, or enter valid details to add them."
+  "ad.legacyContact": "This older listing needs a valid listing phone number before saving.",
+  "ad.callSeller": "Call seller",
+  "ad.phoneRequired": "A valid listing phone number is required.",
+  "footer.listings": "Listings"
 }

@@ -26,9 +26,9 @@ const CHANNELS = [
 {
   icon: Mail,
   title: translateText('ایمیل'),
-  value: 'info@geokala.ir',
-  copy: 'info@geokala.ir',
-  href: 'mailto:info@geokala.ir',
+  value: 'info@geocala.ir',
+  copy: 'info@geocala.ir',
+  href: 'mailto:info@geocala.ir',
   hint: translateText('v20.noTime'),
   action: translateText('ارسال ایمیل')
 },

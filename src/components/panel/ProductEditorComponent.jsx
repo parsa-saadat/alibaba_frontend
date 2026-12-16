@@ -97,7 +97,7 @@ function ProductEditorComponent({
   const content={locale:'en',dir:'auto',value:key=>fixedValue(form[key],key==='tags'?[]:''),update:(key,value)=>setForm(v=>({...v,[key]:value})),placeholder:()=>'',payload:()=>({...form,...Object.fromEntries(['name','brand','short_description','description','tags'].map(key=>[key,fixedValue(form[key],key==='tags'?[]:'')]))})};
   const [physicalOpen,setPhysicalOpen]=useState(false);
   const normalizedPhone=String(form.contact_phone||'').trim().replace(/[\s()\-]/g,'').replace(/^0098/,'+98').replace(/[۰-۹٠-٩]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.includes(c)?'۰۱۲۳۴۵۶۷۸۹'.indexOf(c):'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
-  const legacyContactUnchanged=(key)=>Boolean(product)&&!String(product[key]??'').trim()&&!String(form[key]??'').trim();
+  const legacyContactUnchanged=(key)=>key!=='contact_phone'&&Boolean(product)&&!String(product[key]??'').trim()&&!String(form[key]??'').trim();
   const stepValid=(index)=>{
     const v=content.payload();
     if(index===0)return Boolean(v.name?.trim()&&v.name.trim().length<=200&&v.short_description?.trim()&&v.short_description.length<=500&&v.brand?.trim()&&v.brand.length<=100&&v.category_id&&(legacyContactUnchanged('advertiser_name')||v.advertiser_name?.trim()&&v.advertiser_name.length<=120)&&(legacyContactUnchanged('contact_phone')||/^(?:09\d{9}|\+989\d{9})$/.test(normalizedPhone))&&(!v.warranty||v.warranty_months!==''&&Number.isSafeInteger(Number(v.warranty_months))&&Number(v.warranty_months)>0||product?.warranty===true&&v.warranty_months===''));
@@ -594,7 +594,7 @@ function ProductEditorComponent({
                     <StorageImageComponent
                   file={id}
                   alt={translateText('تصویر {{v0}}', { v0: idx + 1 })}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   onZoom={(f, a) => setZoomFile({ file: f, alt: a })} />
                 
                     <button

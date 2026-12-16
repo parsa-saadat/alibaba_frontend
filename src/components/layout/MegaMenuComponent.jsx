@@ -313,7 +313,7 @@ function MegaMenuComponent({ categories = [], loading = false, error = '', onRet
                             file={productImages(product)[0]}
                             alt={product.name}
                             compact
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                           />
                           {hasDiscount(product) && (
                             <span className="absolute top-1.5 end-1.5 text-[10px] font-black px-1.5 py-0.5 rounded-full brand-logo">

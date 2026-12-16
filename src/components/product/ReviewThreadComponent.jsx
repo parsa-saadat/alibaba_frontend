@@ -116,7 +116,7 @@ export function ReviewComposer({ type, id, existing = null, parentId = null, onD
       <div className="review-attached">
         {images.map((image, index) => (
           <div key={image}>
-            <StorageImage file={image} className="w-full h-full object-cover" />
+            <StorageImage file={image} className="w-full h-full object-contain" />
             <button className="icon-control"
               type="button"
               aria-label={t('reviews.removeImage')}
@@ -225,7 +225,7 @@ export default function ReviewThread({ row, type, id, onRefresh, managed = false
                 onClick={() => setZoom(index)}
                 aria-label={t('reviews.viewPhoto')}
               >
-                <StorageImage file={image} className="w-full h-full object-cover" />
+                <StorageImage file={image} className="w-full h-full object-contain" />
               </button>
             ))}
           </div>

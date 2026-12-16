@@ -45,7 +45,7 @@ function DashboardProductComponent({
             file={productImages(product)[0]}
             alt={product.name}
             compact
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             onZoom={onZoom}
           />
         </div>

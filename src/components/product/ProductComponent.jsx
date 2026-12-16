@@ -2,7 +2,7 @@ import { direction as siteDirection } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, GitCompareArrows, Check } from 'lucide-react';
+import { Heart, GitCompareArrows, Check, Phone } from 'lucide-react';
 import { useShop } from '../../contexts/ShopContext';
 import { getId } from '../../utils/helpers/response';
 import TrustBadge from './TrustBadge';
@@ -61,8 +61,6 @@ function ProductComponent({
   const inCompare = compare.includes(id);
   const discount = hasDiscount(product);
 
-  const rawStock = Number(product.min_order ?? 1);
-  const stock = Number.isFinite(rawStock) ? Math.max(0, Math.floor(rawStock)) : null;
   const soldOut = false;
 
   const rating = Number(ratingOf(product)) || 0;
@@ -154,26 +152,16 @@ function ProductComponent({
     </div>
   );
 
-  const stockBlock = (
-    <div>
-      {soldOut ? (
-        <span className="text-rose-500 font-bold">{translateText('ناموجود')}</span>
-      ) : stock !== null ? (
-        <span>
-          {translateText('ad.minOrder') + ': '}
-          {toFa(stock)}
-        </span>
-      ) : (
-        <span>{translateText('موجود')}</span>
-      )}
-    </div>
-  );
+  const phone = String(product.contact_phone || '').trim();
+  const stockBlock = phone ? <a className="product-card-phone" dir="ltr" href={`tel:${phone}`} onClick={e=>e.stopPropagation()}><Phone size={14}/><bdi>{phone}</bdi></a> : null;
 
   const storeBlock = product.seller_name ? <Link to={`/seller-profile/${probeSellerId}`} className="relative z-20 truncate hover:underline">{product.seller_name}</Link> : null;
 
   const trustBlock = (
     <TrustBadge trust={knownTrust} storeId={probeStoreId} sellerId={probeSellerId} debug />
   );
+
+  const bottomRow = <div className="product-card-bottom"><span className="product-card-trust">{trustBlock}</span>{stockBlock}</div>;
 
   const title = (
     <h3
@@ -192,7 +180,7 @@ function ProductComponent({
       <article className="product-wide-card card group relative w-full overflow-hidden rounded-xl">
         <div className="product-wide-main">
           <div className="product-wide-image relative overflow-hidden rounded-lg" style={{ background: 'var(--card2)' }}>
-            <StorageImageComponent file={productImages(product)[0]} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+            <StorageImageComponent file={productImages(product)[0]} alt={product.name} className="w-full h-full object-contain  transition-transform duration-500" />
             {soldOutBadge}
             <div className="absolute bottom-2 start-2 z-20 flex gap-1.5">{favButton}{compareButton}</div>
           </div>
@@ -200,13 +188,14 @@ function ProductComponent({
             {title}
             {product.brand && <span className="product-wide-brand muted">{product.brand}</span>}
             <div className="product-wide-price">{discountBadge}{priceBlock}</div>
-            <div className="product-wide-stock">{stockBlock}</div>
+
           </div>
         </div>
         <div className="product-wide-footer">
-          <div className="min-w-0 flex items-center gap-2">{storeBlock}{trustBlock}</div>
+          <div className="min-w-0 flex items-center gap-2">{storeBlock}</div>
           {rating > 0 && <span className="muted text-xs">★ {toFa(rating.toFixed(1))}</span>}
         </div>
+        {bottomRow}
         <Link to={`/product/${id}`} className="absolute inset-0 z-10 rounded-xl" aria-label={product.name} />
       </article>
     );
@@ -223,7 +212,7 @@ function ProductComponent({
           <StorageImageComponent
             file={productImages(product)[0]}
             alt={product.name}
-            className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="h-full w-full object-contain  transition-transform duration-500"
           />
           {soldOutBadge}
           <div className="absolute bottom-2 start-2 z-20 flex gap-1.5">
@@ -246,16 +235,17 @@ function ProductComponent({
         </div>
 
         <div className="mt-2">{priceBlock}</div>
-        <div className="mt-1.5 text-xs sm:text-sm">{stockBlock}</div>
+
 
         <div className="mt-1.5 flex items-center justify-between gap-2 text-xs muted">
           <span className="flex min-w-0 items-center gap-1">
             {storeBlock ||
               (product.store_name ? <span className="truncate">{product.store_name}</span> : null)}
           </span>
-          <span className="flex shrink-0 items-center">{trustBlock}</span>
+
         </div>
 
+        {bottomRow}
         <Link
           to={`/product/${id}`}
           className="absolute inset-0 z-10 rounded-xl"
@@ -278,7 +268,7 @@ function ProductComponent({
           <StorageImageComponent
             file={productImages(product)[0]}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-contain  transition-transform duration-500"
           />
 
           {soldOutBadge}
@@ -310,7 +300,7 @@ function ProductComponent({
         <div className="mt-2 @[180px]:mt-3">{priceBlock}</div>
 
         {/* ───── موجودی — مثل کارت‌های علی‌بابا همیشه دیده می‌شود ───── */}
-        <div className="mt-1.5 text-xs @[200px]:text-sm">{stockBlock}</div>
+
 
         {/* ───── فروشگاه — در کارت‌های خیلی باریک مخفی می‌شود ───── */}
         <div className="mt-1 hidden @[200px]:flex items-center gap-1 text-xs muted min-w-0">
@@ -319,7 +309,7 @@ function ProductComponent({
         </div>
 
         {/* ───── نشان اعتماد فروشنده — مثل «Verified» علی‌بابا همیشه دیده می‌شود ───── */}
-        <div className="mt-1.5 flex min-h-[18px] items-center gap-1">{trustBlock}</div>
+        {bottomRow}
 
         {/* لینک کل کارت */}
         <Link

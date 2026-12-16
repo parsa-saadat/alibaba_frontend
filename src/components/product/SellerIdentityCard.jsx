@@ -6,5 +6,7 @@ import ChatNowButton from '../chat/ChatNowButton';
 export default function SellerIdentityCard({seller,sellerId,productId,advertiserName,contactPhone,link=true}){
  const id=seller?._id||sellerId;
  const name=userFullName(seller)||t('ad.sellerProfile');
- return <section className="card rounded-2xl p-5 space-y-3 seller-identity" data-testid="seller-identity"><h2 className="font-black">{link?<Link to={`/seller-profile/${id}`}>{name}</Link>:name}</h2><PublicTrustBadge trusted={seller?.seller_trust===true} showUntrusted/>{(advertiserName||contactPhone)&&<div className="listing-contact space-y-2 border-t border-theme pt-3">{advertiserName&&<p className="font-bold text-sm">{advertiserName}</p>}{contactPhone&&<a className="text-accent block text-sm" dir="ltr" href={`tel:${contactPhone}`}>{contactPhone}</a>}</div>}<ChatNowButton seller_id={id} product_id={productId} variant="solid" className="w-full"/></section>;
+ const phone=String(contactPhone||'').trim();
+ const displayName=String(advertiserName||'').trim()||name;
+ return <section className="card rounded-2xl p-5 space-y-4 seller-identity" data-testid="seller-identity"><header className="seller-identity-header"><h2 className="font-black">{link?<Link to={`/seller-profile/${id}`}>{displayName}</Link>:displayName}</h2><PublicTrustBadge trusted={seller?.seller_trust===true} showUntrusted/></header><div className="border-t border-theme pt-4"><ChatNowButton seller_id={id} product_id={productId} contact_phone={phone} variant="solid" className="w-full"/></div></section>;
 }

@@ -126,7 +126,7 @@ function MediaThumb({ file, onZoom }) {
       <StorageImage
         file={url}
         alt={file?.name || translateText('تصویر')}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain"
       />
 
       <span className="absolute inset-0 grid place-items-center bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">

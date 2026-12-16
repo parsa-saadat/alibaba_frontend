@@ -151,8 +151,8 @@
         function autoRepair(message) {
           if (!hookErrorPattern.test(String(message || ''))) return;
           try {
-            if (sessionStorage.getItem('geokala_self_repair') === '1') return;
-            sessionStorage.setItem('geokala_self_repair', '1');
+            if (sessionStorage.getItem('geocala_self_repair') === '1') return;
+            sessionStorage.setItem('geocala_self_repair', '1');
           } catch (e) {
             /* اگر sessionStorage نبود، برای جلوگیری از حلقه، کاری نمی‌کنیم */
             return;

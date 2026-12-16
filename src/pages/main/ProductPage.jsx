@@ -194,7 +194,7 @@ function ProductGallery({ images, productName, discountPercentage, onZoom }) {
                 key={getId(image) || index}
                 className="relative h-full w-full shrink-0 overflow-hidden">
                 
-                    {/* 🔧 object-cover برای پر کردن کامل کادر */}
+                    {/* 🔧 object-contain برای پر کردن کامل کادر */}
                     <StorageImageComponent
                   file={image}
                   alt={translateText('{{v0}}، تصویر {{v1}}', {
@@ -202,7 +202,7 @@ function ProductGallery({ images, productName, discountPercentage, onZoom }) {
                     v1: toFa(index + 1)
                   })}
                   eager={index === 0 || index === activeImage}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   onZoom={(file, alt) => onZoom({ file, alt })} />
                 
                   </div>
@@ -268,7 +268,7 @@ function ProductGallery({ images, productName, discountPercentage, onZoom }) {
                   v1: toFa(index + 1)
                 })}
                 compact
-                className="h-full w-full object-cover" />
+                className="h-full w-full object-contain" />
               
               </button>);
 
@@ -283,7 +283,7 @@ function ProductGallery({ images, productName, discountPercentage, onZoom }) {
 /* نوار پایین — فقط موبایل و تبلت                                      */
 /* ------------------------------------------------------------------ */
 
-function MobileBottomBar({ chatSellerId = '', chatProductId = '', chatStoreId = '' }) {
+function MobileBottomBar({ chatSellerId = '', chatProductId = '', chatStoreId = '', contactPhone = '' }) {
   const [footerVisible, setFooterVisible] = useState(false);
   useEffect(() => {
     const footer = document.querySelector('footer.site-footer');
@@ -301,7 +301,7 @@ function MobileBottomBar({ chatSellerId = '', chatProductId = '', chatStoreId = 
     return () => { observer.disconnect(); window.removeEventListener('resize', update); window.removeEventListener('scroll', update); };
   }, [chatProductId]);
   if (footerVisible) return null;
-  return <div className="product-mobile-actions product-chat-only lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-theme bg-[var(--card)] p-3" style={{ paddingBottom: 'max(.75rem, env(safe-area-inset-bottom))' }}><ChatNowButton seller_id={chatSellerId} product_id={chatProductId} store_id={chatStoreId} variant="solid" className="w-full" /></div>;
+  return <div className="product-mobile-actions product-chat-only lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-theme bg-[var(--card)] p-3" style={{ paddingBottom: 'max(.75rem, env(safe-area-inset-bottom))' }}><ChatNowButton contact_phone={contactPhone} seller_id={chatSellerId} product_id={chatProductId} store_id={chatStoreId} variant="solid" className="w-full" /></div>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1019,6 +1019,7 @@ function ProductPage() {
               
 
               <ChatNowButton
+                contact_phone={product.contact_phone}
                 seller_id={getId(owner?._id) || getId(product.seller_id)}
                 product_id={activeProductId}
                 store_id={storeId}
@@ -1107,6 +1108,7 @@ function ProductPage() {
 
       {/* نوار پایین — فقط موبایل و تبلت */}
       <MobileBottomBar
+        contactPhone={product.contact_phone}
         chatSellerId={getId(owner?._id) || getId(product.seller_id)}
         chatProductId={activeProductId}
         chatStoreId={storeId} />

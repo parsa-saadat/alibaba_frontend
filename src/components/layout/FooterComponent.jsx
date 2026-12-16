@@ -1,3 +1,6 @@
+import axios from 'axios';
+import {API} from '../../config/api';
+import {formatNumber} from '../../i18n/runtime';
 import { SUPPORT_EMAIL, INFO_EMAIL } from '../../config/contact';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -83,25 +86,20 @@ const LINK_COLUMNS = [
 const STATS = [
 { value: 'B2B', label: translateText('v20.platform') },
 { value: translateText('v20.four'), label: translateText('v20.languages') },
-{ value: translateText('v20.website'), label: translateText('b2b.webSupport') }];
+{ value: null, label: translateText('footer.listings') }];
 
 
 const TRUST_ITEMS = [
-{ icon: Truck, title: translateText('b2b.sellers'), desc: translateText('b2b.sellersDesc') },
-{
-  icon: ShieldCheck,
-  title: translateText('b2b.compare'),
-  desc: translateText('b2b.compareDesc')
-},
+{ icon: Truck, title: translateText('b2b.sellers'), desc: translateText('همه محصولات') },
 {
   icon: CreditCard,
   title: translateText('b2b.multilingual'),
   desc: translateText('b2b.multilingualDesc')
 },
 {
-  icon: Headset,
-  title: translateText('b2b.webSupport'),
-  desc: translateText('v20.supportShort')
+  icon: Package,
+  title: translateText('footer.listings'),
+  desc: null
 }];
 
 
@@ -173,6 +171,8 @@ function FooterSection({ title, icon: Icon, items, defaultOpen = false }) {
 
 function FooterComponent() {
   const [categories, setCategories] = useState([]);
+  const [listingCount,setListingCount]=useState(null);
+  useEffect(()=>{const controller=new AbortController();axios.get(`${API}/product`,{params:{limit:1,page:1},signal:controller.signal}).then(r=>{const n=Number(r.data?.body?.total);if(Number.isFinite(n))setListingCount(n);}).catch(()=>{});return()=>controller.abort();},[]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -255,7 +255,7 @@ function FooterComponent() {
         </div>
 
         {/* نوار تضمین‌ها */}
-        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {TRUST_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -272,7 +272,7 @@ function FooterComponent() {
                 <div className="min-w-0">
                   <b className="block truncate text-xs text-[var(--text)] md:text-sm">{item.title}</b>
                   <span className="block truncate text-[11px] text-[var(--muted)] md:text-xs">
-                    {item.desc}
+                    {item.desc??(listingCount===null?'—':formatNumber(listingCount))}
                   </span>
                 </div>
               </div>);
@@ -301,7 +301,7 @@ function FooterComponent() {
                 className="rounded-xl bg-[var(--card2)] px-2 py-3 text-center ring-1 ring-[var(--border)]">
                 
                   <b className="block text-sm font-black" style={{ color: 'var(--primary-color)' }}>
-                    {stat.value}
+                    {stat.value??(listingCount===null?'—':formatNumber(listingCount))}
                   </b>
                   <span className="text-[10px] text-[var(--muted)]">{stat.label}</span>
                 </div>
@@ -397,20 +397,7 @@ function FooterComponent() {
             </button>
           </nav>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {[
-            translateText('v20.profiles'),
-            translateText('b2b.compare'),
-            translateText('v20.website')].
-            map((gateway) =>
-            <span
-              key={gateway}
-              className="rounded-lg border border-[var(--border)] bg-[var(--card2)] px-2.5 py-1 text-[10px] text-[var(--text)]">
-              
-                {gateway}
-              </span>
-            )}
-          </div>
+
         </div>
       </div>
     </footer>);

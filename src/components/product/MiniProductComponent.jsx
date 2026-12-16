@@ -46,7 +46,7 @@ function MiniProductComponent({ product }) {
         <StorageImageComponent
           file={productImages(product)[0]}
           alt={product.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
         />
         {discount && (
           <span className="absolute top-1.5 start-1.5 bg-white/95 text-[#d0021b] text-[11px] font-bold px-1.5 py-0.5 rounded">

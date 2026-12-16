@@ -127,7 +127,7 @@ export default function ImageLightboxComponent({
               aria-current={i === index ? 'true' : undefined}
               onClick={() => setIndex(i)}
             >
-              <StorageImage file={image} className="w-full h-full object-cover" />
+              <StorageImage file={image} className="w-full h-full object-contain" />
             </button>
           ))}
         </div>

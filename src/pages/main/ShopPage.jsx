@@ -1,3 +1,5 @@
+import useInfiniteCatalog from '../../hooks/useInfiniteCatalog';
+import InfiniteCatalogStatus from '../../components/product/InfiniteCatalogStatus';
 import { rememberSearch } from '../../utils/helpers/browsing-history';
 import { direction, language, currency, formatMoney, currencyLabel } from '../../i18n/runtime';
 import { jalaliYearOfGregorian } from '../../utils/helpers/jalali';
@@ -948,7 +950,7 @@ function FiltersSheet({ open, onClose, total, activeCount, onReset, children }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 lg:hidden"
+      className="fixed inset-0 z-[100]"
       role="dialog"
       aria-modal="true"
       aria-label={translateText('فیلترها')}
@@ -967,7 +969,7 @@ function FiltersSheet({ open, onClose, total, activeCount, onReset, children }) 
       />
 
       <div
-        className="absolute inset-x-0 bottom-0 flex max-h-[86vh] flex-col rounded-t-[28px] border-t border-theme shadow-2xl"
+        className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-2xl flex max-h-[86vh] flex-col rounded-t-[28px] border-t border-theme shadow-2xl"
         style={{
           background: 'var(--card)',
           animation: 'shop-sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1)',
@@ -1118,13 +1120,14 @@ function ProductsGrid({ products, loading, onClear, viewMode = 'double' }) {
   return (
     <div
       className={`${gridClass} transition-opacity duration-150 ${
-        loading ? 'pointer-events-none opacity-40' : ''
+        loading && !products.length ? 'pointer-events-none opacity-40' : ''
       }`}
       aria-busy={loading}
     >
       {products.map((product) => (
         <ProductComponent key={product._id || product.id} product={product} variant={variant} />
       ))}
+      {loading&&products.length>0&&Array.from({length:viewMode==='double'?12:5},(_,i)=><div key={`append-${i}`} data-testid="catalog-append-skeleton" aria-hidden="true"><ProductSkeleton/></div>)}
     </div>
   );
 }
@@ -1163,7 +1166,7 @@ function SuppliersList({ suppliers, loading, onClear }) {
 
   return (
     <div
-      className={`space-y-3 transition-opacity duration-150 ${loading ? 'pointer-events-none opacity-40' : ''}`}
+      className={`space-y-3 transition-opacity duration-150 ${loading && !suppliers.length ? 'pointer-events-none opacity-40' : ''}`}
       aria-busy={loading}
     >
       {suppliers.map((store) => (
@@ -1191,16 +1194,26 @@ function ShopPage() {
   /* تب فعال: محصولات | تأمین‌کنندگان (فروشگاه‌هایی که کالای جستجوشده را دارند) */
   const isSuppliers = searchParams.get('tab') === 'suppliers';
 
-  const [products, setProducts] = useState([]);
+  const productQuery = useMemo(()=>{
+    const params=new URLSearchParams(search);
+    ['page','tab','verified','min_products'].forEach(key=>params.delete(key));
+    for(const key of ['min_production','max_production']){const value=params.get(key);if(value){const year=productionYearForApi(value);if(year)params.set(key,year);else params.delete(key);}}
+    return params.toString();
+  },[search]);
+  const productFeed=useInfiniteCatalog(productQuery,!isSuppliers,20);
+  const products=productFeed.items;
   const [suppliers, setSuppliers] = useState([]);
   const [supplierBrands, setSupplierBrands] = useState([]);
   const [supplierTotal, setSupplierTotal] = useState(null);
   const [categories, setCategories] = useState([]);
   const [expandedCatIds, setExpandedCatIds] = useState({});
-  const [total, setTotal] = useState(0);
+  const [supplierCount, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [supplierLoading, setLoading] = useState(true);
+  const [supplierError, setError] = useState('');
+  const total=isSuppliers?supplierCount:productFeed.total;
+  const loading=isSuppliers?supplierLoading:productFeed.loading;
+  const error=isSuppliers?supplierError:'';
   const [retry, setRetry] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
   /* حالت نمایش محصولات: دوتایی / تکی / تکی عمودی (تکی عمودی فقط موبایل) */
@@ -1319,34 +1332,7 @@ function ShopPage() {
       return () => controller.abort();
     }
 
-    /* ---------- تب محصولات: GET /product ---------- */
-    ['verified', 'min_products'].forEach((key) => params.delete(key));
-    params.set('limit', String(PAGE_SIZE));
-
-    setLoading(true);
-    setError('');
-
-    axios
-      .get(`${API}/product?${params}`, { signal: controller.signal, timeout: 15000 })
-      .then((response) => {
-        if (response.data?.success === false) throw new Error(response.data.message);
-        const body = getBody(response);
-        const count = Number(body?.total ?? body?.count ?? 0) || 0;
-        const pages = Number(body?.totalPages) || (count ? Math.ceil(count / PAGE_SIZE) : 1);
-
-        setProducts(getList(response));
-        setTotal(count);
-        setTotalPages(Math.max(1, pages));
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setError(translateText('دریافت محصولات ناموفق بود. اتصال به بک‌اند را بررسی کنید.'));
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-
+    // Product requests, continuation and cancellation are handled by productFeed.
     return () => controller.abort();
   }, [search, page, retry, isSuppliers]);
 
@@ -1401,63 +1387,10 @@ function ShopPage() {
       className="catalog-page mx-auto site-width max-w-7xl space-y-4 px-3 py-5 sm:space-y-5 sm:px-4 sm:py-6"
       style={{ color: 'var(--text)' }}
     >
-      {/* هدر */}
-      <header className="catalog-page-header card relative overflow-hidden rounded-3xl p-4 sm:p-5 md:p-6">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -end-20 -top-20 h-56 w-56 rounded-full blur-3xl"
-          style={{ background: 'color-mix(in srgb, var(--primary-color) 12%, transparent)' }}
-        />
-        <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="catalog-heading-text min-w-0">
-            <nav className="flex flex-wrap items-center gap-1.5 text-[11px] muted">
-              <Link to="/" className="transition hover:opacity-70">
-                {translateText('خانه ')}
-              </Link>
-              <ChevronLeft className="logical-icon" size={12} />
-              <Link to="/products" className="transition hover:opacity-70">
-                {translateText('محصولات ')}
-              </Link>
-              {activeCategory && (
-                <>
-                  <ChevronLeft className="logical-icon" size={12} />
-                  <bdi dir="auto" className="max-w-[60vw] truncate">{activeCategory.name}</bdi>
-                </>
-              )}
-            </nav>
-            <h1 className="mt-2 text-lg font-black sm:text-xl md:text-2xl"><bdi dir="auto">{title}</bdi></h1>
-            <p className="mt-1 text-xs muted" aria-live="polite">
-              {loading
-                ? isSuppliers
-                  ? translateText('در حال دریافت تأمین‌کنندگان…')
-                  : translateText('در حال دریافت کالاها…')
-                : isSuppliers
-                  ? filters.name
-                    ? translateText('{{v0}} فروشگاه این کالا را دارند', { v0: toFa(total) })
-                    : translateText('{{v0}} فروشگاه یافت شد', { v0: toFa(total) })
-                  : translateText('{{v0}} کالا یافت شد', { v0: toFa(total) })}
-            </p>
-          </div>
-
-          {/* مرتب‌سازی داخل پنل فیلترهاست؛ اینجا فقط دکمه‌ی فیلتر برای موبایل می‌ماند */}
-          <div className="flex w-full items-center gap-2 md:w-auto">
-            <button
-              type="button"
-              onClick={() => setFiltersOpen(true)}
-              className="btn-ghost inline-flex w-full shrink-0 items-center justify-center gap-2 !py-2 text-xs md:w-auto lg:hidden"
-            >
-              <SlidersHorizontal size={15} />
-              {translateText('فیلترها ')}
-              {chips.length > 0 && (
-                <span className="rounded-full px-1.5 text-[10px] font-black" style={ACCENT}>
-                  {toFa(chips.length)}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
+      <h1 className="sr-only">{translateText('فروشگاه')}</h1>
+      <nav className="catalog-category-menu" aria-label={translateText('دسته‌بندی')}>
+        {categories.filter(c=>!c.parent_id).map(c=><button type="button" key={c._id} className={filters.category_id===c._id?'is-active':''} onClick={()=>updateParams({category_id:c._id})}>{c.name}</button>)}
+      </nav>
       {/* تب‌ها: محصولات | تأمین‌کنندگان (مثل علی‌بابا) + انتخابگر حالت نمایش */}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div
@@ -1495,7 +1428,7 @@ function ShopPage() {
         </div>
 
         {/* انتخابگر حالت نمایش — فقط در تب محصولات */}
-        {!isSuppliers && <ProductViewSwitcher value={effectiveViewMode} onChange={setViewMode} />}
+        
       </div>
 
       {/* چیپ‌های فعال */}
@@ -1524,32 +1457,13 @@ function ShopPage() {
         </div>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-[272px_minmax(0,1fr)] xl:gap-5 2xl:grid-cols-[288px_minmax(0,1fr)]">
+      <div className="catalog-tools card">
+        <div className="catalog-tools-primary"><button type="button" className="btn-ghost" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(true)}><SlidersHorizontal size={16}/>{translateText('فیلترها ')}{chips.length>0&&<b>{toFa(chips.length)}</b>}</button><span className="muted text-xs" aria-live="polite">{translateText('{{v0}} کالا یافت شد',{v0:toFa(total)})}</span></div>
+        {!isSuppliers&&<ProductViewSwitcher value={effectiveViewMode} onChange={setViewMode}/>}
+      </div>
+      <div className="catalog-results min-w-0">
         {/* سایدبار دسکتاپ — بدون اسکرول داخلی؛ اگر بلندتر از صفحه شد، چسبان نمی‌ماند */}
-        <aside ref={asideRef} className="shop-filter-dock card hidden rounded-2xl p-3 lg:block">
-          <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-2 text-[13px] font-black">
-              <SlidersHorizontal size={16} style={{ color: 'var(--accent-text)' }} />
-              {translateText('فیلترها ')}
-              {chips.length > 0 && (
-                <span className="rounded-full px-2 py-0.5 text-[10px] font-black" style={ACCENT}>
-                  {toFa(chips.length)}
-                </span>
-              )}
-            </div>
-            {chips.length > 0 && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex shrink-0 items-center gap-1 text-[11px] muted transition hover:opacity-70"
-              >
-                <RotateCcw size={12} />
-                {translateText('پاک کردن ')}
-              </button>
-            )}
-          </div>
-          <FiltersPanel {...panelProps} scope="desktop" />
-        </aside>
+
 
         <div className="min-w-0">
           {error ? (
@@ -1565,16 +1479,16 @@ function ShopPage() {
             </div>
           ) : isSuppliers ? (
             <SuppliersList suppliers={suppliers} loading={loading} onClear={resetFilters} />
-          ) : (
+          ) : (!productFeed.error || products.length>0) ? (
             <ProductsGrid
               products={products}
               loading={loading}
               onClear={resetFilters}
               viewMode={effectiveViewMode}
             />
-          )}
+          ) : null}
 
-          <Pagination page={page} totalPages={totalPages} onChange={goToPage} />
+          {isSuppliers?<Pagination page={page} totalPages={totalPages} onChange={goToPage} />:<InfiniteCatalogStatus feed={productFeed}/>}
         </div>
       </div>
 

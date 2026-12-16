@@ -78,7 +78,9 @@ function NavbarComponent() {
     let frame = 0;
     const measure = () => {
       frame = 0;
-      setHeroVisible(window.scrollY < 80);
+      // Separate enter/exit thresholds prevent a header height change from toggling its own layout.
+      const y = Math.max(0, window.scrollY);
+      setHeroVisible(visible => visible ? y < 128 : y <= 24);
     };
     const schedule = () => {if (!frame) frame = requestAnimationFrame(measure);};
     schedule();
@@ -98,6 +100,8 @@ function NavbarComponent() {
       frame = 0;
       const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
       const y = Math.min(max, Math.max(0, window.scrollY));
+      // Top-of-page restoration must run even during a header resize guard.
+      if (y <= 24) { previous=y; movement=0; setNavigationHidden(false); return; }
       if(performance.now()<ignoreHeaderScrollUntil.current){previous=y;movement=0;return;}
       const delta = y - previous;
       previous = y;
@@ -125,7 +129,7 @@ function NavbarComponent() {
       window.removeEventListener('resize', scroll);
       cancelAnimationFrame(frame);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, home, mobileViewport]);
   /* محو‌شدگی دو سرِ نوار دسته‌بندی‌ها فقط وقتی سرریز دارد */
   const [navRowRef,, navRowFade] = useScrollFade();
   /*
@@ -139,7 +143,7 @@ function NavbarComponent() {
     let previousHeight=0;
     const apply = () => {
       const height = Math.round(el.getBoundingClientRect().height);
-      if(height!==previousHeight){ignoreHeaderScrollUntil.current=performance.now()+120;previousHeight=height;}
+      if(height!==previousHeight){ignoreHeaderScrollUntil.current=performance.now()+360;previousHeight=height;}
       if (height > 0) {
         document.documentElement.style.setProperty('--header-h', `${height}px`);
       }
