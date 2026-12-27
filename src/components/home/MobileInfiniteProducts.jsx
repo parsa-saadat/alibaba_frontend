@@ -1,3 +1,4 @@
+import ProductFeed from '../advertising/ProductFeed';
 import { buildActiveChips } from '../../pages/main/ShopPage';
 import { X } from 'lucide-react';
 import MobileFeedFilters from './MobileFeedFilters';
@@ -54,7 +55,7 @@ export default function MobileInfiniteProducts({ categoryId='', mode='products',
   <div className="mobile-feed-heading"><h2>{title}</h2><button type="button" className="mobile-feed-filter" aria-label={t('فیلترها ')} aria-expanded={filterOpen} onClick={()=>setFilterOpen(true)}><SlidersHorizontal size={18}/><span>{t('فیلترها ')}</span>{chips.length>0&&<b>{chips.length}</b>}</button></div>
   <MobileFeedFilters open={filterOpen} onClose={()=>setFilterOpen(false)} value={activeFilters} categories={categories} products={products} mode={mode} onApply={patch=>{if('category_id' in patch)onCategoryChange(patch.category_id);setFilters(old=>({...old,...patch}));}}/>
   {chips.length>0&&<div className="mobile-feed-active-filters" aria-label={t('فیلترها ')}>{chips.map(chip=><button type="button" key={chip.key} data-filter-key={chip.key} onClick={()=>{if(chip.key==='category')onCategoryChange('');if(chip.key==='discount'&&mode==='discounted')onModeChange('products');setFilters(old=>({...old,...chip.patch}));}}>{chip.label}<X size={13}/></button>)}<button type="button" onClick={()=>{onCategoryChange('');if(mode==='discounted')onModeChange('products');setFilters(Object.fromEntries(Object.keys(filters).map(key=>[key,''])));}}>{t('پاک کردن ')}</button></div>}
-  <div className={`mobile-infinite-grid${isSupplier?' is-suppliers':''}`}>{items.map(p=><div className="infinite-product-item" key={p._id||p.id}>{isSupplier?<SupplierCard store={p}/>:<ProductComponent product={p} variant="grid"/>}</div>)}</div>
+  <div className={`mobile-infinite-grid${isSupplier?' is-suppliers':''}`}>{isSupplier?items.map(p=><div className="infinite-product-item" key={p._id||p.id}><SupplierCard store={p}/></div>):<ProductFeed products={items} renderProduct={p=><div className="infinite-product-item"><ProductComponent product={p} variant="grid"/></div>}/>}</div>
   {busy&&<div className={`mobile-infinite-grid${isSupplier?' is-suppliers':''}`} role="status" aria-label={t('در حال دریافت کالاها…')}>{[0,1].map(i=>isSupplier?<SupplierSkeleton key={i}/>:<ProductSkeleton key={i}/>)}</div>}
   {error&&<div className="mobile-infinite-status"><p>{t('خطا در دریافت محصولات')}</p><button type="button" onClick={()=>{setError(false);state.current?.load();}}>{t('تلاش مجدد ')}</button></div>}
   {!busy&&!error&&!items.length&&<p className="mobile-infinite-status">{t('محصولی یافت نشد')}</p>}

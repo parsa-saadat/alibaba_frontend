@@ -7,7 +7,6 @@ import {
   AlertTriangle,
   BadgeCheck,
   CheckCircle2,
-  CreditCard,
   Loader2,
   RotateCcw,
   Save,
@@ -18,8 +17,6 @@ import {
 } from 'lucide-react';
 import { authHeaders } from '../../utils/helpers/storage';
 import { clearSellerCache } from '../../services/sellerApi';
-import { cardNumberValidator } from '../../utils/validators/card_number.validator';
-import { shebaNumberValidator } from '../../utils/validators/sheba_number.validator';
 import { validateEmailSyntax } from '../../utils/validators/email.validator';
 import { toFa } from '../../utils/helpers/format';
 import { userFullName } from '../../utils/helpers/user';
@@ -35,16 +32,11 @@ const toForm = (seller) => ({
   lastname: seller?.lastname || '',
   email: seller?.email || '',
   phone: seller?.phone || '',
-  account_type: seller?.settlement_account?.type || 'card',
-  card_number: seller?.settlement_account?.card_number || '',
-  sheba_number: seller?.settlement_account?.sheba_number || '',
-  firstname_lastname: seller?.settlement_account?.firstname_lastname || '',
   seller_approved_status: seller?.seller_approved_status === true,
   seller_active_status: seller?.seller_active_status || 'INACTIVE',
   seller_trust: seller?.seller_trust === true,
 });
 
-const ACCOUNT_KEYS = ['account_type', 'card_number', 'sheba_number', 'firstname_lastname'];
 /* فقط این دو فیلد بولی‌اند؛ seller_active_status رشته است ('ACTIVE' | 'INACTIVE').
    قبلاً هر سه در یک لیست بودند و تغییر «فعال/غیرفعال» هرگز به‌عنوان تغییر شناسایی
    نمی‌شد (Boolean('ACTIVE') === Boolean('INACTIVE')) و ذخیره نمی‌شد. */
@@ -63,18 +55,7 @@ const RULES = {
     label: translateText("ایمیل"),
     test: (v) => (!v.trim() || validateEmailSyntax(v.trim()) ? '' : translateText("ایمیل معتبر نیست.")),
   },
-  card_number: {
-    label: translateText("شماره کارت"),
-    test: (v) => (cardNumberValidator(v.replace(/[\s-]/g, '')) ? '' : translateText("شماره کارت ۱۶ رقمی معتبر نیست.")),
-  },
-  sheba_number: {
-    label: translateText("شماره شبا"),
-    test: (v) => (shebaNumberValidator(v.trim()) ? '' : translateText("شبا باید با IR شروع شود و ۲۴ رقم داشته باشد.")),
-  },
-  firstname_lastname: {
-    label: translateText("نام صاحب حساب"),
-    test: (v) => (v.trim() ? '' : translateText("نام صاحب حساب الزامی است.")),
-  },
+
 };
 
 /* ------------------------------------------------------------------ */
@@ -235,14 +216,6 @@ function SellerEditorModalComponent({ seller, onClose, onSaved }) {
 
     const sellerPatch = {};
 
-    if (ACCOUNT_KEYS.some(isDirty))
-      sellerPatch.settlement_account = {
-        type: form.account_type || 'card',
-        card_number: form.card_number.replace(/[\s-]/g, ''),
-        sheba_number: form.sheba_number.trim().toUpperCase(),
-        firstname_lastname: form.firstname_lastname.trim(),
-      };
-
     if (isDirty('seller_approved_status'))
       sellerPatch.seller_approved_status = Boolean(form.seller_approved_status);
     if (isDirty('seller_active_status'))
@@ -301,7 +274,7 @@ function SellerEditorModalComponent({ seller, onClose, onSaved }) {
       jobs.push({
         label: translateText("اطلاعات فروشندگی"),
         keys: sellerKeys.flatMap((key) =>
-          key === 'settlement_account' ? ACCOUNT_KEYS : [key],
+          [key],
         ),
         run: () => axios.put(`${API}/seller/${id}`, sellerPatch, authHeaders()),
       });
@@ -501,60 +474,7 @@ function SellerEditorModalComponent({ seller, onClose, onSaved }) {
             </div>
           </SectionCard>
 
-          {/* حساب تسویه */}
-          <SectionCard
-            icon={CreditCard}
-            title={translateText("حساب تسویه")}
-            desc={translateText("فقط ادمین می‌تواند بعد از تأیید هم تغییر دهد")}
-          >
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field
-                id="card_number"
-                label={translateText("شماره کارت")}
-                hint={translateText("۱۶ رقم، الگوریتم لان")}
-                error={errors.card_number}
-                legacy={isLegacyInvalid('card_number')}
-              >
-                <input
-                  id="in-card_number"
-                  className="input"
-                  dir="ltr"
-                  inputMode="numeric"
-                  value={form.card_number}
-                  onChange={set('card_number')}
-                />
-              </Field>
-              <Field
-                id="sheba_number"
-                label={translateText("شماره شبا")}
-                hint={translateText("IR + ۲۴ رقم")}
-                error={errors.sheba_number}
-                legacy={isLegacyInvalid('sheba_number')}
-              >
-                <input
-                  id="in-sheba_number"
-                  className="input"
-                  dir="ltr"
-                  value={form.sheba_number}
-                  onChange={set('sheba_number')}
-                  placeholder="IR000000000000000000000000"
-                />
-              </Field>
-              <Field
-                id="firstname_lastname"
-                label={translateText("نام صاحب حساب")}
-                error={errors.firstname_lastname}
-                className="sm:col-span-2"
-              >
-                <input
-                  id="in-firstname_lastname"
-                  className="input"
-                  value={form.firstname_lastname}
-                  onChange={set('firstname_lastname')}
-                />
-              </Field>
-            </div>
-          </SectionCard>
+
 
           {/* وضعیت‌ها */}
           <SectionCard icon={ShieldCheck} title={translateText("وضعیت فروشندگی")}>

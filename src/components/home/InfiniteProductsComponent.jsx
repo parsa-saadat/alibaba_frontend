@@ -1,3 +1,4 @@
+import ProductFeed from '../advertising/ProductFeed';
 import useInfiniteCatalog from '../../hooks/useInfiniteCatalog';
 import InfiniteCatalogStatus from '../product/InfiniteCatalogStatus';
 import { t as translateText } from '../../i18n/runtime.js';
@@ -48,7 +49,7 @@ function InfiniteProductsComponent() {
               ? Array.from({ length: SKELETON_COUNT }, (_, i) => (
                   <ProductSkeleton key={`sk-${i}`} />
                 ))
-              : visible.map((p) => <ProductComponent key={p._id} product={p} variant={variant} />)}
+              : <ProductFeed products={visible} renderProduct={p=><ProductComponent product={p} variant={variant}/>}/>}
             {loading&&items.length>0&&Array.from({length:SKELETON_COUNT},(_,i)=><div key={`append-${i}`} data-testid="catalog-append-skeleton" aria-hidden="true"><ProductSkeleton/></div>)}
           </div>
         </div>

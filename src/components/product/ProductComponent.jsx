@@ -1,8 +1,8 @@
 import { direction as siteDirection } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, GitCompareArrows, Check, Phone } from 'lucide-react';
+import { Heart, GitCompareArrows, Phone } from 'lucide-react';
 import { useShop } from '../../contexts/ShopContext';
 import { getId } from '../../utils/helpers/response';
 import TrustBadge from './TrustBadge';
@@ -11,6 +11,7 @@ import {
   storeIdOfProduct,
   sellerIdOfProduct,
   registerTrustProbe,
+  fetchPublicUser,
 } from '../../services/sellerApi';
 import StorageImageComponent from '../common/StorageImageComponent';
 
@@ -19,7 +20,6 @@ import {
   finalPrice,
   hasDiscount,
   productImages,
-  ratingOf,
   toFa,
 } from '../../utils/helpers/format';
 
@@ -63,7 +63,7 @@ function ProductComponent({
 
   const soldOut = false;
 
-  const rating = Number(ratingOf(product)) || 0;
+  const [companyName,setCompanyName]=useState(product.company_name||'');
 
   /*
    * نشان «مورد اعتماد» فقط از بک‌اند واقعی می‌آید (هیچ فیلد آماده‌ای روی محصول نیست):
@@ -78,6 +78,12 @@ function ProductComponent({
   /* شناسه‌هایی که برای پیدا کردن فروشنده تلاش می‌شود — روی محصول، بعد از پراپ صفحه */
   const probeStoreId = storeIdOfProduct(product) || storeIdProp || '';
   const probeSellerId = sellerIdOfProduct(product) || sellerIdProp || '';
+  useEffect(()=>{
+    let alive=true;setCompanyName(product.company_name||'');
+    if(probeSellerId)fetchPublicUser(probeSellerId).then(seller=>{if(alive)setCompanyName(seller?.company_name||'');}).catch(()=>{});
+    return()=>{alive=false;};
+  },[probeSellerId,product.company_name]);
+
 
   /*
    * برای عیب‌یابی روی نصب واقعی: در کنسول مرورگر بنویس
@@ -193,7 +199,7 @@ function ProductComponent({
         </div>
         <div className="product-wide-footer">
           <div className="min-w-0 flex items-center gap-2">{storeBlock}</div>
-          {rating > 0 && <span className="muted text-xs">★ {toFa(rating.toFixed(1))}</span>}
+          {companyName&&<span className="product-company-name">{companyName}</span>}
         </div>
         {bottomRow}
         <Link to={`/product/${id}`} className="absolute inset-0 z-10 rounded-xl" aria-label={product.name} />
@@ -226,10 +232,7 @@ function ProductComponent({
 
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs muted">
           <span className="flex items-center gap-1">
-            <Check size={12} strokeWidth={3} />
-            {rating > 0
-              ? translateText('امتیاز {{v0}}', { v0: toFa(rating.toFixed(1)) })
-              : translateText('b2b.productTerms')}
+            {companyName}
           </span>
           {product.brand && <span className="font-semibold">{product.brand}</span>}
         </div>
@@ -289,11 +292,8 @@ function ProductComponent({
         <div className="mt-1">{title}</div>
 
         {/* ───── امتیاز — در کارت‌های خیلی باریک مخفی می‌شود ───── */}
-        <div className="mt-1 hidden @[200px]:flex h-[18px] items-center gap-1 text-xs muted">
-          <Check size={12} strokeWidth={3} />
-          {rating > 0
-            ? translateText('امتیاز {{v0}}', { v0: toFa(rating.toFixed(1)) })
-            : translateText('b2b.productTerms')}
+        <div className="product-company-name mt-1">
+          {companyName}
         </div>
 
         {/* ───── قیمت ───── */}

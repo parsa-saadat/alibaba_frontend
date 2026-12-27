@@ -1,3 +1,4 @@
+import ProductFeed from '../../components/advertising/ProductFeed';
 import useInfiniteCatalog from '../../hooks/useInfiniteCatalog';
 import InfiniteCatalogStatus from '../../components/product/InfiniteCatalogStatus';
 import { rememberSearch } from '../../utils/helpers/browsing-history';
@@ -1124,9 +1125,7 @@ function ProductsGrid({ products, loading, onClear, viewMode = 'double' }) {
       }`}
       aria-busy={loading}
     >
-      {products.map((product) => (
-        <ProductComponent key={product._id || product.id} product={product} variant={variant} />
-      ))}
+      <ProductFeed products={products} renderProduct={product=><ProductComponent product={product} variant={variant}/>}/>
       {loading&&products.length>0&&Array.from({length:viewMode==='double'?12:5},(_,i)=><div key={`append-${i}`} data-testid="catalog-append-skeleton" aria-hidden="true"><ProductSkeleton/></div>)}
     </div>
   );

@@ -29,6 +29,7 @@ import { userDisplayName } from '../../utils/helpers/user';
 
 const ADMIN_ITEMS = [
 { path: '/dashboard', label: translateText('پیشخوان'), icon: LayoutDashboard, end: true },
+{path:'/dashboard/advertisements',label:translateText('ads.manage'),icon:Images},
 { path: '/dashboard/sellers', label: translateText('فروشندگان'), icon: ShieldCheck },
 { path: '/dashboard/users', label: translateText('کاربران'), icon: Users },
 { path: '/dashboard/products', label: translateText('محصولات'), icon: Package },

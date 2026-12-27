@@ -1,3 +1,4 @@
+import AdvertisementsPage from './pages/dashboard/AdvertisementsPage';
 import ReviewManagementPage from './pages/dashboard/ReviewsPage';
 import LanguageSelector from './components/common/locale/LanguageSelectorComponent';
 import { direction } from './i18n/runtime';
@@ -175,6 +176,7 @@ const MainApp = () => {
             <Route path="reviews" element={<ReviewManagementPage />} />
             <Route path="plans" element={<PlansPage />} />
             <Route path="media" element={<MediaPage />} />
+            <Route path="advertisements" element={<AdvertisementsPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
           </Route>
           <Route path="/admin" element={<DashboardLayout />}>
@@ -188,6 +190,7 @@ const MainApp = () => {
             <Route path="reviews" element={<ReviewManagementPage />} />
             <Route path="plans" element={<PlansPage />} />
             <Route path="media" element={<MediaPage />} />
+            <Route path="advertisements" element={<AdvertisementsPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
           </Route>
           {/* Seller Dashboard Routes */}

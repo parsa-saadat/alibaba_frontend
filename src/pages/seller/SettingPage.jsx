@@ -1,9 +1,10 @@
+import SellerCompanyEditor from '../../components/panel/SellerCompanyEditor';
+import SellerLogoEditor from '../../components/panel/SellerLogoEditor';
 import { formatMoney } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import { toast } from 'react-toastify';
 import {
   BadgeCheck,
   CalendarDays,
@@ -20,23 +21,14 @@ import { authHeaders } from '../../utils/helpers/storage';
 import { Loading } from '../../components/common/ScroolToTopComponent';
 import { toFa, formatDate } from '../../utils/helpers/format';
 import { isTrustedSeller } from '../../utils/helpers/user';
-import { cardNumberValidator } from '../../utils/validators/card_number.validator';
-import { shebaNumberValidator } from '../../utils/validators/sheba_number.validator';
 import PanelPageHeader from '../../components/panel/PanelPageHeaderComponent';
 
 const API = import.meta.env.VITE_APP_API_URL || import.meta.env.VITE_API_URL || '/api';
-
-const EMPTY_FORM = {
-  card_number: '',
-  sheba_number: '',
-  firstname_lastname: '',
-};
 
 function SettingPage() {
   const { user, refreshUser } = useShop();
   const [loading, setLoading] = useState(true);
   const [seller, setSeller] = useState(null);
-  const [form, setForm] = useState(EMPTY_FORM);
   /* جزئیات پلن فعال — شناسه‌ی خام پلن هیچ‌جا به کاربر نشان داده نمی‌شود */
   const [plan, setPlan] = useState(null);
   const [planLoading, setPlanLoading] = useState(false);
@@ -55,11 +47,7 @@ function SettingPage() {
         const data = res.data?.body;
         if (!data) return;
         setSeller(data);
-        setForm({
-          card_number: data.settlement_account?.card_number || '',
-          sheba_number: data.settlement_account?.sheba_number || '',
-          firstname_lastname: data.settlement_account?.firstname_lastname || '',
-        });
+
       })
       .catch(() => {})
       .finally(() => {
@@ -101,37 +89,6 @@ function SettingPage() {
   const isApproved = seller?.seller_approved_status === true;
   const isActive = String(seller?.seller_active_status || '').toUpperCase() === 'ACTIVE';
 
-  const save = (event) => {
-    event.preventDefault();
-
-    if (!form.firstname_lastname.trim()) return toast.error(translateText('نام صاحب حساب الزامی است'));
-    if (!cardNumberValidator(form.card_number)) {
-      return toast.error(translateText('شماره کارت ۱۶ رقمی معتبر نیست'));
-    }
-    if (!shebaNumberValidator(form.sheba_number)) {
-      return toast.error(translateText('شماره شبا معتبر نیست (IR + ۲۴ رقم)'));
-    }
-
-    const payload = {
-      settlement_account: {
-        type: 'card',
-        card_number: form.card_number.replace(/[\s-]/g, ''),
-        sheba_number: form.sheba_number.toUpperCase().replace(/\s/g, ''),
-        firstname_lastname: form.firstname_lastname.trim(),
-      },
-    };
-
-    axios
-      .put(`${API}/seller/${user._id}`, payload, authHeaders())
-      .then(() => {
-        toast.success(translateText('حساب تسویه به‌روزرسانی شد'));
-        refreshUser();
-      })
-      .catch((err) => {
-        toast.error(err.response?.data?.message || translateText('خطا در ذخیره تنظیمات'));
-      });
-  };
-
   if (loading) {
     return (
       <div className="py-16">
@@ -158,17 +115,18 @@ function SettingPage() {
     );
   }
 
-  const set = (key) => (event) => setForm({ ...form, [key]: event.target.value });
 
   return (
     <div className="space-y-4 max-w-3xl">
       <PanelPageHeader
         icon={Settings}
         title={translateText('تنظیمات فروشندگی')}
-        subtitle={translateText('حساب تسویه و وضعیت فروشندگی')}
+        subtitle={translateText('logo.title')}
       />
 
-      <form onSubmit={save} className="card rounded-3xl p-6 space-y-4">
+      <SellerCompanyEditor initialName={seller?.company_name} onSaved={refreshUser}/>
+      <SellerLogoEditor initialLogo={seller?.seller_logo_id} onSaved={refreshUser}/>
+      <section className="card rounded-3xl p-6 space-y-4">
         {/* وضعیت فروشنده */}
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-black text-lg me-auto">{translateText('تنظیمات فروشندگی')}</h2>
@@ -194,45 +152,6 @@ function SettingPage() {
           )}
         </div>
 
-        {/* حساب تسویه — همیشه قابل ویرایش */}
-        <div className="pt-1">
-          <h3 className="font-black text-sm">{translateText('حساب تسویه')}</h3>
-          <p className="text-[11px] muted mt-1 mb-3">
-            {translateText('واریز مبلغ فروش به این حساب انجام می‌شود؛ همیشه قابل ویرایش است. ')}
-          </p>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <label className="text-xs muted">
-              {translateText('صاحب حساب تسویه ')}
-              <input
-                className="input mt-1"
-                value={form.firstname_lastname}
-                onChange={set('firstname_lastname')}
-                required
-              />
-            </label>
-            <label className="text-xs muted">
-              {translateText('شماره کارت ۱۶ رقمی ')}
-              <input
-                className="input mt-1"
-                dir="ltr"
-                value={form.card_number}
-                onChange={set('card_number')}
-                required
-              />
-            </label>
-            <label className="text-xs muted sm:col-span-2">
-              {translateText('شماره شبا (IR...) ')}
-              <input
-                className="input mt-1"
-                dir="ltr"
-                value={form.sheba_number}
-                onChange={set('sheba_number')}
-                required
-              />
-            </label>
-          </div>
-        </div>
-
         <ActivePlanCard
           plan={plan}
           loading={planLoading}
@@ -240,10 +159,7 @@ function SettingPage() {
           hasPlan={Boolean(seller?.seller_plan?.plan_id)}
         />
 
-        <button type="submit" className="btn-primary">
-          {translateText('ذخیره تنظیمات ')}
-        </button>
-      </form>
+      </section>
     </div>
   );
 }
