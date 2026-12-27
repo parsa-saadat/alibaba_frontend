@@ -35,6 +35,7 @@ const storeCache = new Map();
 const userCache = new Map();
 const storeInflight = new Map();
 const userInflight = new Map();
+let cacheGeneration = 0;
 
 /* ---------------- صف درخواست‌ها ---------------- */
 
@@ -72,13 +73,14 @@ const fromCache = (cache, inflight, key, request, force = false) => {
   const pending = inflight.get(key);
   if (pending) return pending;
 
+  const generation = cacheGeneration;
   const promise = enqueue(request)
     .then((value) => {
       /* فقط پاسخ‌های معتبر کش می‌شوند؛ خطا نباید تا ابد کش شود */
-      if (value) cache.set(key, { at: Date.now(), value });
+      if (value && generation === cacheGeneration) cache.set(key, { at: Date.now(), value });
       return value;
     })
-    .finally(() => inflight.delete(key));
+    .finally(() => { if (inflight.get(key) === promise) inflight.delete(key); });
 
   inflight.set(key, promise);
   return promise;
@@ -327,6 +329,9 @@ export const explainTrust = async () => {
 
 /* پاک کردن کش (مثلاً بعد از تغییر وضعیت در پنل ادمین) */
 export const clearSellerCache = () => {
+  cacheGeneration += 1;
+  storeInflight.clear();
+  userInflight.clear();
   storeCache.clear();
   userCache.clear();
   storesIndexCache.at = 0;
@@ -336,4 +341,21 @@ export const clearSellerCache = () => {
 /* دسترسی سریع از کنسول مرورگر:  await __trustExplain()  */
 if (typeof window !== 'undefined') {
   window.__trustExplain = explainTrust;
+}
+
+// Share successful identity edits with the current page and other same-origin tabs.
+export const SELLER_IDENTITY_EVENT = 'geocala:seller-identity-updated';
+export const SELLER_IDENTITY_KEY = 'geocala.sellerIdentityRevision';
+export const publishSellerIdentityChange = () => {
+  clearSellerCache();
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new Event(SELLER_IDENTITY_EVENT));
+  try { window.localStorage.setItem(SELLER_IDENTITY_KEY, `${Date.now()}-${Math.random()}`); } catch { /* local listeners still work */ }
+};
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', event => {
+    if (event.key !== SELLER_IDENTITY_KEY) return;
+    clearSellerCache();
+    window.dispatchEvent(new Event(SELLER_IDENTITY_EVENT));
+  });
 }

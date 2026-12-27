@@ -2759,5 +2759,22 @@
   "logo.current": "الشعار الحالي",
   "seller.company": "اسم الشركة",
   "seller.label": "البائع",
-  "seller.companySaved": "تم حفظ اسم الشركة."
+  "seller.companySaved": "تم حفظ اسم الشركة.",
+  "ads.panelSubtitle": "إدارة صور اللافتات وروابطها وحالة عرضها",
+  "ads.create": "إضافة لافتة",
+  "ads.total": "إجمالي اللافتات",
+  "ads.editorHelp": "أكمل تفاصيل اللافتة وارفع الصورة.",
+  "ads.replaceImage": "تغيير صورة اللافتة",
+  "ads.activeHint": "تظهر في قوائم منتجات الموقع",
+  "ads.search": "البحث بعنوان اللافتة أو رابطها",
+  "ads.filter": "حالة العرض",
+  "ads.all": "كل اللافتات",
+  "ads.noResults": "لم يتم العثور على لافتات مطابقة.",
+  "ads.noLink": "دون رابط وجهة",
+  "plans.current": "باقتك الحالية",
+  "plans.images": "صور لكل منتج",
+  "plans.view": "عرض الباقات",
+  "plans.retry": "إعادة المحاولة",
+  "plans.empty": "لا توجد باقات للعرض حالياً.",
+  "plans.settingsSubtitle": "هوية الشركة والشعار وحالة البائع"
 }

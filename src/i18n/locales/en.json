@@ -2759,5 +2759,22 @@
   "logo.current": "Current logo",
   "seller.company": "Company name",
   "seller.label": "Seller",
-  "seller.companySaved": "Company name saved."
+  "seller.companySaved": "Company name saved.",
+  "ads.panelSubtitle": "Manage banner images, destinations and publication status",
+  "ads.create": "Add banner",
+  "ads.total": "Total banners",
+  "ads.editorHelp": "Enter the banner details and upload an image.",
+  "ads.replaceImage": "Replace banner image",
+  "ads.activeHint": "Visible in the site product feeds",
+  "ads.search": "Search banner title or link",
+  "ads.filter": "Publication status",
+  "ads.all": "All banners",
+  "ads.noResults": "No matching banners found.",
+  "ads.noLink": "No destination link",
+  "plans.current": "Your current plan",
+  "plans.images": "Images per product",
+  "plans.view": "View plans",
+  "plans.retry": "Try again",
+  "plans.empty": "There are no plans to display right now.",
+  "plans.settingsSubtitle": "Company identity, logo and seller status"
 }

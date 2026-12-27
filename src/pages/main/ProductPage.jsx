@@ -53,7 +53,8 @@ import ErrorBoundaryComponent from '../../components/common/ErrorBoundaryCompone
 import ProductDetailSkeleton from '../../components/product/ProductDetailSkeleton';
 import SellerIdentityCard from '../../components/product/SellerIdentityCard';
 import ProductRating from '../../components/product/ProductRating';
-import { fetchPublicUser, primeSeller } from '../../services/sellerApi';
+import {sellerIdOfProduct,storeIdOfProduct} from '../../services/sellerApi';
+import usePublicSeller from '../../hooks/usePublicSeller';
 import ChatNowButton from '../../components/chat/ChatNowButton';
 
 const API = import.meta.env.VITE_APP_API_URL || import.meta.env.VITE_API_URL || '/api';
@@ -316,7 +317,7 @@ function ProductPage() {
 
   const [product, setProduct] = useState(null);
   const [store, setStore] = useState(null);
-  const [owner, setOwner] = useState(null); // صاحب فروشگاه (برای وضعیت اعتماد و اطلاعات تماس)
+  const {seller:owner} = usePublicSeller(sellerIdOfProduct(product)||storeIdOfProduct(product));
   const [category, setCategory] = useState(null);
   const [similar, setSimilar] = useState([]);
 
@@ -352,7 +353,6 @@ function ProductPage() {
 
     setProduct(null);
     setStore(null);
-    setOwner(null);
     setCategory(null);
     setSimilar([]);
     setError('');
@@ -396,26 +396,6 @@ function ProductPage() {
         const currentStoreId = getId(current.store_id);
         const currentCategoryId = getId(current.category_id);
 
-        /* شناسه‌ی فروشنده، مستقل از فروشگاه (برای وقتی /store پاسخ نمی‌دهد) */
-        const currentSellerId = getId(current.seller_id);
-
-        /*
-         * صاحب فروشگاه از روت عمومی کاربر خوانده می‌شود:
-         * seller_trust (اعتماد)، seller_active_status (فعال/غیرفعال)،
-         * firstname/lastname (نام و نام خانوادگی فروشنده).
-         */
-        const loadOwner = (ownerId) => {
-          if (!ownerId) return;
-          fetchPublicUser(ownerId).
-          then((value) => {
-            if (!signal.aborted) setOwner(value);
-          }).
-          catch(() => {
-            if (!signal.aborted) setOwner(null);
-          });
-        };
-
-        loadOwner(currentSellerId);
         if (currentCategoryId) {
           axios.
           get(`${API}/category/${currentCategoryId}`, {

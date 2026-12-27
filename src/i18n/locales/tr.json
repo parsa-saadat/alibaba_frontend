@@ -2759,5 +2759,22 @@
   "logo.current": "Mevcut logo",
   "seller.company": "Şirket adı",
   "seller.label": "Satıcı",
-  "seller.companySaved": "Şirket adı kaydedildi."
+  "seller.companySaved": "Şirket adı kaydedildi.",
+  "ads.panelSubtitle": "Afiş görsellerini, bağlantılarını ve yayın durumunu yönetin",
+  "ads.create": "Afiş ekle",
+  "ads.total": "Toplam afiş",
+  "ads.editorHelp": "Afiş bilgilerini girin ve bir görsel yükleyin.",
+  "ads.replaceImage": "Afiş görselini değiştir",
+  "ads.activeHint": "Sitenin ürün akışlarında görünür",
+  "ads.search": "Afiş başlığı veya bağlantısı ara",
+  "ads.filter": "Yayın durumu",
+  "ads.all": "Tüm afişler",
+  "ads.noResults": "Eşleşen afiş bulunamadı.",
+  "ads.noLink": "Hedef bağlantısı yok",
+  "plans.current": "Mevcut planınız",
+  "plans.images": "Ürün başına görsel",
+  "plans.view": "Planları görüntüle",
+  "plans.retry": "Tekrar dene",
+  "plans.empty": "Şu anda görüntülenecek plan yok.",
+  "plans.settingsSubtitle": "Şirket kimliği, logo ve satıcı durumu"
 }

@@ -2759,5 +2759,22 @@
   "logo.current": "لوگوی فعلی",
   "seller.company": "نام شرکت",
   "seller.label": "فروشنده",
-  "seller.companySaved": "نام شرکت ذخیره شد."
+  "seller.companySaved": "نام شرکت ذخیره شد.",
+  "ads.panelSubtitle": "مدیریت تصویر، مقصد و وضعیت نمایش بنرهای بین محصولات",
+  "ads.create": "افزودن بنر",
+  "ads.total": "کل بنرها",
+  "ads.editorHelp": "مشخصات بنر را تکمیل و تصویر را بارگذاری کنید.",
+  "ads.replaceImage": "تغییر تصویر بنر",
+  "ads.activeHint": "نمایش در فهرست محصولات سایت",
+  "ads.search": "جستجوی عنوان یا لینک بنر",
+  "ads.filter": "وضعیت نمایش",
+  "ads.all": "همهٔ بنرها",
+  "ads.noResults": "بنری با این مشخصات پیدا نشد.",
+  "ads.noLink": "بدون لینک مقصد",
+  "plans.current": "پلن فعلی شما",
+  "plans.images": "تصویر هر محصول",
+  "plans.view": "مشاهدهٔ پلن‌ها",
+  "plans.retry": "تلاش دوباره",
+  "plans.empty": "در حال حاضر پلنی برای نمایش وجود ندارد.",
+  "plans.settingsSubtitle": "هویت شرکت، لوگو و وضعیت فروشندگی"
 }

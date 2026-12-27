@@ -1,25 +1,18 @@
+import PlanOverview from '../../components/panel/PlanOverview';
 import SellerCompanyEditor from '../../components/panel/SellerCompanyEditor';
 import SellerLogoEditor from '../../components/panel/SellerLogoEditor';
-import { formatMoney } from '../../i18n/runtime';
 import { t as translateText } from '../../i18n/runtime.js';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import {
   BadgeCheck,
-  CalendarDays,
-  Check,
-  Clock,
-  Image as ImageIcon,
-  Package,
   Settings,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import { useShop } from '../../contexts/ShopContext';
 import { authHeaders } from '../../utils/helpers/storage';
 import { Loading } from '../../components/common/ScroolToTopComponent';
-import { toFa, formatDate } from '../../utils/helpers/format';
 import { isTrustedSeller } from '../../utils/helpers/user';
 import PanelPageHeader from '../../components/panel/PanelPageHeaderComponent';
 
@@ -117,16 +110,24 @@ function SettingPage() {
 
 
   return (
-    <div className="space-y-4 max-w-3xl">
+    <div className="space-y-5 max-w-5xl">
       <PanelPageHeader
         icon={Settings}
         title={translateText('تنظیمات فروشندگی')}
-        subtitle={translateText('logo.title')}
+        subtitle={translateText('plans.settingsSubtitle')}
       />
+
+        <PlanOverview settings
+          plan={plan}
+          loading={planLoading}
+          startAt={seller?.seller_plan?.start_at}
+          hasPlan={Boolean(seller?.seller_plan?.plan_id)}
+        />
+
 
       <SellerCompanyEditor initialName={seller?.company_name} onSaved={refreshUser}/>
       <SellerLogoEditor initialLogo={seller?.seller_logo_id} onSaved={refreshUser}/>
-      <section className="card rounded-3xl p-6 space-y-4">
+      <section className="card rounded-3xl p-5 space-y-4">
         {/* وضعیت فروشنده */}
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-black text-lg me-auto">{translateText('تنظیمات فروشندگی')}</h2>
@@ -152,13 +153,6 @@ function SettingPage() {
           )}
         </div>
 
-        <ActivePlanCard
-          plan={plan}
-          loading={planLoading}
-          startAt={seller?.seller_plan?.start_at}
-          hasPlan={Boolean(seller?.seller_plan?.plan_id)}
-        />
-
       </section>
     </div>
   );
@@ -166,172 +160,3 @@ function SettingPage() {
 
 export default SettingPage;
 
-/* ------------------------------------------------------------------ */
-/* کارت «پلن فعال» — به جای شناسه‌ی خام، پلن را خوانا نشان می‌دهد        */
-/* ------------------------------------------------------------------ */
-
-const durationLabelOf = (days) => {
-  if (days === null || days === undefined) return translateText('نامحدود');
-  const n = Number(days);
-  if (!Number.isFinite(n) || n <= 0) return translateText('نامحدود');
-  if (n === 30) return translateText('ماهانه');
-  if (n === 90) return translateText('سه‌ماهه');
-  if (n === 180) return translateText('شش‌ماهه');
-  if (n === 365) return translateText('سالانه');
-  return translateText('{{v0}} روزه', { v0: toFa(n) });
-};
-
-function PlanStat({ icon: Icon, label, value }) {
-  return (
-    <div className="card2 rounded-xl px-3 py-2.5 min-w-0">
-      <span className="flex items-center gap-1.5 text-[10px] muted">
-        <Icon size={12} />
-        {label}
-      </span>
-      <b className="block mt-1 text-sm truncate">{value}</b>
-    </div>
-  );
-}
-
-function ActivePlanCard({ plan, loading, startAt, hasPlan }) {
-  if (!hasPlan) {
-    return (
-      <div className="card rounded-2xl p-4 sm:p-5">
-        <div className="flex items-center gap-2 font-black text-sm">
-          <Sparkles size={16} style={{ color: 'var(--primary-color)' }} />
-          {translateText('پلن فعالی ندارید ')}
-        </div>
-        <p className="text-xs muted mt-2 leading-6">
-          {translateText('برای انتشار محصول باید یکی از پلن‌های فروشندگی را فعال کنید. ')}
-        </p>
-        <Link to="/seller/plans" className="btn-primary !py-2 text-sm mt-3 inline-flex">
-          {translateText('مشاهده و خرید پلن ')}
-        </Link>
-      </div>
-    );
-  }
-
-  if (loading && !plan) {
-    return (
-      <div className="card rounded-2xl p-4 sm:p-5 space-y-3" aria-busy="true">
-        <div className="skeleton h-5 w-40" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-          <div className="skeleton h-14" />
-          <div className="skeleton h-14" />
-          <div className="skeleton h-14" />
-          <div className="skeleton h-14" />
-        </div>
-      </div>
-    );
-  }
-
-  const durationDays = plan?.duration_days ?? null;
-  const start = startAt ? new Date(startAt) : null;
-  const validStart = start && !Number.isNaN(start.getTime()) ? start : null;
-  const expires =
-    validStart && durationDays !== null && Number(durationDays) > 0
-      ? new Date(validStart.getTime() + Number(durationDays) * 86400000)
-      : null;
-  const daysLeft = expires ? Math.ceil((expires.getTime() - Date.now()) / 86400000) : null;
-  const expired = daysLeft !== null && daysLeft <= 0;
-
-  const f = plan?.features || {};
-  const planAmount = plan?.price?.amount ?? null;
-
-  return (
-    <div className="card rounded-2xl p-4 sm:p-5" style={{ border: '1px solid var(--border)' }}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <span className="flex items-center gap-1.5 text-[11px] muted">
-            <Sparkles size={13} style={{ color: 'var(--primary-color)' }} />
-            {translateText('پلن فعال شما ')}
-          </span>
-          <h3 className="font-black text-lg mt-1 truncate">
-            {plan?.name || translateText('پلن فعال')}
-          </h3>
-          {plan?.description && (
-            <p className="text-xs muted mt-1 leading-6 line-clamp-2">{plan.description}</p>
-          )}
-        </div>
-
-        <span
-          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black shrink-0"
-          style={
-            expired
-              ? { background: 'rgba(255,106,0,0.15)', color: '#ff6a00' }
-              : { background: 'rgba(23,153,79,0.14)', color: '#17994f' }
-          }
-        >
-          <Check size={12} />
-          {expired ? translateText('منقضی شده') : translateText('فعال')}
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <PlanStat
-          icon={Clock}
-          label={translateText('مدت اعتبار')}
-          value={durationLabelOf(durationDays)}
-        />
-        <PlanStat
-          icon={CalendarDays}
-          label={translateText('شروع')}
-          value={validStart ? formatDate(validStart) : '—'}
-        />
-        <PlanStat
-          icon={CalendarDays}
-          label={translateText('پایان')}
-          value={expires ? formatDate(expires) : translateText('نامحدود')}
-        />
-        <PlanStat
-          icon={Package}
-          label={
-            daysLeft !== null && !expired
-              ? translateText('روز باقی‌مانده')
-              : translateText('هزینه‌ی پلن')
-          }
-          value={
-            daysLeft !== null && !expired
-              ? translateText('{{v0}} روز', { v0: toFa(daysLeft) })
-              : planAmount !== null
-                ? formatMoney(plan.price.amount, plan.price.currency)
-                : '—'
-          }
-        />
-      </div>
-
-      {(f.max_products || f.max_images_per_product) && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-          {f.max_products ? (
-            <span className="chip !cursor-default !py-1 !px-2.5 inline-flex items-center gap-1">
-              <Package size={12} />
-              {translateText('تا ')}
-              {toFa(f.max_products)}
-              {translateText(' محصول ')}
-            </span>
-          ) : null}
-
-          {f.max_images_per_product ? (
-            <span className="chip !cursor-default !py-1 !px-2.5 inline-flex items-center gap-1">
-              <ImageIcon size={12} />
-              {translateText('تا ')}
-              {toFa(f.max_images_per_product)}
-              {translateText(' تصویر برای هر محصول ')}
-            </span>
-          ) : null}
-        </div>
-      )}
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <Link to="/seller/plans" className="btn-primary !py-2 text-xs sm:text-sm">
-          {expired ? translateText('تمدید پلن') : translateText('ارتقا یا تمدید')}
-        </Link>
-        <span className="text-[11px] muted">
-          {expired
-            ? translateText('اعتبار پلن تمام شده است؛ برای انتشار محصول پلن را تمدید کنید.')
-            : translateText('برای تغییر پلن، گزینه‌های موجود را ببینید.')}
-        </span>
-      </div>
-    </div>
-  );
-}

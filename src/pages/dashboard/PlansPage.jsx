@@ -411,7 +411,7 @@ function PlansPage() {
   const tomanValue = Number(planForm.amount) || 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 admin-plans-page">
       <PanelPageHeader
         icon={Layers}
         title={translateText('پلن‌های فروشندگی')}
@@ -419,7 +419,7 @@ function PlansPage() {
         onRefresh={() => load()}
       />
       <StatsNotice error={statsError || priceDisplayError} stats={panelStats} />
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <StatTile
           label={translateText('پلن\u200cها')}
           value={toFa(panelStats.plan?.counts.all ?? '—')}
@@ -434,7 +434,7 @@ function PlansPage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] xl:grid-cols-[450px_minmax(0,1fr)] gap-4 lg:gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-5 items-start">
         <style>{DP_CSS}</style>
 
         {/* فرم */}
@@ -626,7 +626,7 @@ function PlansPage() {
             return (
               <div
                 key={pl._id}
-                className="card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0 overflow-hidden"
+                className="card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0 overflow-hidden admin-plan-card"
                 style={{
                   borderColor: pl.is_featured ? 'var(--primary-color)' : undefined,
                   opacity: inactive ? 0.65 : 1,
