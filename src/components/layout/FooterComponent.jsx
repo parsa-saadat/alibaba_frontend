@@ -211,12 +211,12 @@ function FooterComponent() {
       <div
         aria-hidden
         className="pointer-events-none absolute -start-32 -top-32 h-72 w-72 rounded-full blur-3xl"
-        style={{ background: 'rgba(255,106,0,0.10)' }} />
+        style={{ background: 'rgba(232,93,4,0.10)' }} />
       
       <div
         aria-hidden
         className="pointer-events-none absolute -end-40 bottom-0 h-96 w-96 rounded-full blur-3xl"
-        style={{ background: 'rgba(255,106,0,0.12)' }} />
+        style={{ background: 'rgba(232,93,4,0.12)' }} />
       
 
       <div className="relative mx-auto site-width max-w-[1440px] px-4 sm:px-6">
@@ -265,7 +265,7 @@ function FooterComponent() {
                 
                 <span
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-xl"
-                  style={{ background: 'rgba(255,106,0,0.12)', color: 'var(--primary-color)' }}>
+                  style={{ background: 'rgba(232,93,4,0.12)', color: 'var(--primary-color)' }}>
                   
                   <Icon size={20} />
                 </span>

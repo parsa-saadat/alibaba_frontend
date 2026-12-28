@@ -2776,5 +2776,20 @@
   "plans.view": "View plans",
   "plans.retry": "Try again",
   "plans.empty": "There are no plans to display right now.",
-  "plans.settingsSubtitle": "Company identity, logo and seller status"
+  "plans.settingsSubtitle": "Company identity, logo and seller status",
+  "video.title": "Product videos",
+  "video.upload": "Upload video",
+  "video.countLimit": "Videos per product",
+  "video.sizeLimit": "Maximum video size (MB)",
+  "video.limits": "Your plan: up to {{v0}} videos per product, {{v1}} MB per file.",
+  "video.disabled": "This plan does not include videos. Contact support to change your plan.",
+  "video.formats": "Allowed formats: MP4 and WebM. Videos appear after saving the product.",
+  "video.number": "Video {{v0}}",
+  "video.remove": "Remove video from product",
+  "video.invalid": "The video count, file size or format does not meet your plan limits.",
+  "video.invalidLimits": "Video count must be 0–10; when enabled, file size must be 1–100 MB.",
+  "video.fallback": "Your browser does not support this video.",
+  "ads.phone": "Banner phone number (optional)",
+  "ads.phoneHelp": "When a phone is set, clicking the banner opens the dialer instead of the destination link.",
+  "ads.linkHelp": "Enter a website URL, local path or telephone link, such as https://example.com or tel:09123456789."
 }

@@ -20,7 +20,7 @@ function SectionCard({ section, index }) {
       <div className="flex items-start gap-3">
         <span
           className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[11px] font-black tabular-nums"
-          style={{ background: 'rgba(255,106,0,0.14)', color: 'var(--accent-text)' }}
+          style={{ background: 'rgba(232,93,4,0.14)', color: 'var(--accent-text)' }}
         >
           {index}
         </span>
@@ -141,7 +141,7 @@ function LegalPageComponent({
         className="relative overflow-hidden rounded-3xl p-6 sm:p-8"
         style={{
           background:
-            'radial-gradient(circle at 85% 10%, rgba(255,106,0,0.20) 0%, rgba(255,106,0,0) 55%), linear-gradient(150deg, var(--charcoal-soft), var(--charcoal-deep))',
+            'radial-gradient(circle at 85% 10%, rgba(232,93,4,0.20) 0%, rgba(232,93,4,0) 55%), linear-gradient(150deg, var(--charcoal-soft), var(--charcoal-deep))',
           border: '1px solid rgba(255,255,255,0.08)',
         }}
       >
@@ -156,7 +156,7 @@ function LegalPageComponent({
             <div className="min-w-0">
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold"
-                style={{ background: 'rgba(255,106,0,0.14)', color: 'var(--primary-color)' }}
+                style={{ background: 'rgba(232,93,4,0.14)', color: 'var(--primary-color)' }}
               >
                 <ShieldQuestion size={12} />
                 {badge}

@@ -643,7 +643,7 @@ function NavbarComponent() {
                       <span>{translateText('مقایسه')}</span>
                     </span>
                     {compare.length > 0 &&
-                  <span className="rounded-full bg-[#ff6a00] px-1.5 py-0.5 text-[10px] font-black text-[#242424]">
+                  <span className="rounded-full bg-[#e85d04] px-1.5 py-0.5 text-[10px] font-black text-[#242424]">
                         {compare.length}
                       </span>
                   }
@@ -659,7 +659,7 @@ function NavbarComponent() {
                       <span>{translateText('علاقه‌مندی')}</span>
                     </span>
                     {favorites.length > 0 &&
-                  <span className="rounded-full bg-[#ff6a00] px-1.5 py-0.5 text-[10px] font-black text-[#242424]">
+                  <span className="rounded-full bg-[#e85d04] px-1.5 py-0.5 text-[10px] font-black text-[#242424]">
                         {favorites.length}
                       </span>
                   }

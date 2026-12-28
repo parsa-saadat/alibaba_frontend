@@ -19,6 +19,8 @@ export default function PlanOverview({plan,loading,startAt,hasPlan,settings=fals
    <div><Clock size={15}/><span>{t('مدت اعتبار')}</span><b>{timing.unlimited?t('نامحدود'):plan.duration_days? t('{{v0}} روز',{v0:formatNumber(plan.duration_days)}):'—'}</b></div>
    <div><CalendarDays size={15}/><span>{t('پایان')}</span><b>{timing.unlimited?t('نامحدود'):timing.expires?formatDate(timing.expires):'—'}</b></div>
    <div><Package size={15}/><span>{t('محصولات')}</span><b>{plan.features?.max_products==null?t('نامحدود'):formatNumber(plan.features.max_products)}</b></div>
+   <div><Package size={15}/><span>{t('video.countLimit')}</span><b>{formatNumber(plan.features?.max_videos_per_product||0)}</b></div>
+   <div><Package size={15}/><span>{t('video.sizeLimit')}</span><b>{formatNumber(plan.features?.max_video_size_mb||0)}</b></div>
    <div><ImageIcon size={15}/><span>{t('plans.images')}</span><b>{plan.features?.max_images_per_product==null?t('نامحدود'):formatNumber(plan.features.max_images_per_product)}</b></div>
   </div>
   {settings&&<div className="plan-overview-footer"><Link to="/seller/plans" className="btn-ghost inline-flex items-center gap-2 text-xs">{t('plans.view')}<ArrowUpRight size={14}/></Link></div>}

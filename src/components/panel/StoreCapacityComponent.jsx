@@ -25,7 +25,7 @@ function StoreCapacityComponent({ capacity, onCreate = null, className = '' }) {
 
   const percent = maxShops > 0 ? Math.min(100, Math.round((used / maxShops) * 100)) : 0;
   const full = reason === 'full';
-  const barColor = full ? '#e53935' : percent >= 70 ? '#ff6a00' : 'var(--primary-color)';
+  const barColor = full ? '#e53935' : percent >= 70 ? '#e85d04' : 'var(--primary-color)';
 
   return (
     <section className={`card rounded-2xl p-4 sm:p-5 ${className}`}>

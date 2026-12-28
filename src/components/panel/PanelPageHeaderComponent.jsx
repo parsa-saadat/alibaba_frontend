@@ -32,7 +32,7 @@ function PanelPageHeader({
       <div
         className="p-5 flex flex-wrap items-center justify-between gap-4"
         style={{
-          background: 'linear-gradient(115deg, rgba(255,106,0,0.16), rgba(255,106,0,0) 58%)',
+          background: 'linear-gradient(115deg, rgba(232,93,4,0.16), rgba(232,93,4,0) 58%)',
         }}
       >
         <div className="flex items-center gap-3 min-w-0">

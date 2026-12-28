@@ -1,3 +1,4 @@
+import ProductVideos from '../../components/product/ProductVideos';
 import { formatWarranty } from '../../utils/helpers/warranty';
 import { displayAttributes } from '../../utils/helpers/attributes.mjs';
 import { language, direction as siteDirection } from '../../i18n/runtime';
@@ -593,6 +594,7 @@ function ProductPage() {
             productName={product.name}
             discountPercentage={discounted ? product.discount?.percentage : null}
             onZoom={setZoomFile} />
+          <ProductVideos videos={product.videos_id||[]}/>
           
         </div>
 

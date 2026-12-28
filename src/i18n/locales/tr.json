@@ -2776,5 +2776,20 @@
   "plans.view": "Planları görüntüle",
   "plans.retry": "Tekrar dene",
   "plans.empty": "Şu anda görüntülenecek plan yok.",
-  "plans.settingsSubtitle": "Şirket kimliği, logo ve satıcı durumu"
+  "plans.settingsSubtitle": "Şirket kimliği, logo ve satıcı durumu",
+  "video.title": "Ürün videoları",
+  "video.upload": "Video yükle",
+  "video.countLimit": "Ürün başına video",
+  "video.sizeLimit": "Video başına boyut (MB)",
+  "video.limits": "Planınız: ürün başına en fazla {{v0}} video, dosya başına {{v1}} MB.",
+  "video.disabled": "Bu plan video içermiyor. Planınızı değiştirmek için destekle iletişime geçin.",
+  "video.formats": "İzin verilen biçimler: MP4 ve WebM. Videolar ürün kaydedildikten sonra görünür.",
+  "video.number": "Video {{v0}}",
+  "video.remove": "Videoyu üründen kaldır",
+  "video.invalid": "Video sayısı, boyutu veya biçimi plan sınırlarına uymuyor.",
+  "video.invalidLimits": "Video sayısı 0–10; etkinken dosya boyutu 1–100 MB olmalıdır.",
+  "video.fallback": "Tarayıcınız bu videoyu desteklemiyor.",
+  "ads.phone": "Afiş telefon numarası (isteğe bağlı)",
+  "ads.phoneHelp": "Numara girilirse afişe tıklamak bağlantı yerine telefon aramasını açar.",
+  "ads.linkHelp": "Bir web adresi, yerel yol veya telefon bağlantısı girin: https://example.com veya tel:09123456789."
 }

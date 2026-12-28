@@ -427,7 +427,7 @@ function ProfilePage() {
       <section data-testid="profile-header" className="card rounded-3xl overflow-hidden min-w-0">
         <div
           className="p-4 sm:p-6 space-y-5"
-          style={{ background: 'linear-gradient(120deg, rgba(255,106,0,0.08), transparent 65%)' }}
+          style={{ background: 'linear-gradient(120deg, rgba(232,93,4,0.08), transparent 65%)' }}
         >
           <div className="flex items-start gap-3 sm:gap-4 min-w-0">
             <div

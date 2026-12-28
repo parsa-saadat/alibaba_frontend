@@ -33,7 +33,7 @@ function DayCell({ day, selected, today, onClick }) {
   const style = selected
     ? { background: 'var(--primary-color)', color: 'var(--on-primary)' }
     : today
-      ? { background: 'rgba(255,106,0,0.16)', color: 'var(--text)' }
+      ? { background: 'rgba(232,93,4,0.16)', color: 'var(--text)' }
       : undefined;
   return (
     <button

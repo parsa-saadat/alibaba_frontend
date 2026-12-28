@@ -97,9 +97,9 @@ function DashboardNavbarComponent() {
           onClick={() => setCollapsed(false)}
           className="mx-auto my-2 grid h-8 w-8 place-items-center rounded-full"
           style={{
-            background: 'rgba(255,106,0,0.14)',
+            background: 'rgba(232,93,4,0.14)',
             color: 'var(--primary-color)',
-            border: '1px solid rgba(255,106,0,0.35)'
+            border: '1px solid rgba(232,93,4,0.35)'
           }}
           title={translateText('باز کردن منو')}
           aria-label={translateText('باز کردن منو')}>

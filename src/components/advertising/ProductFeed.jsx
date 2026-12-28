@@ -13,8 +13,9 @@ function FeedBanner({banner}){
   update();const observer=new ResizeObserver(update);observer.observe(card);
   return()=>observer.disconnect();
  },[]);
- const Tag=banner.link?'a':'div';
- return <Tag ref={ref} className="ad-feed-card" href={banner.link||undefined} style={height?{height,aspectRatio:'auto'}:undefined} data-testid="feed-advertisement" aria-label={`${t('ads.sponsored')}: ${banner.title}`}><span className="ad-feed-backdrop" aria-hidden="true"><StorageImage file={banner.image_id} alt="" className="ad-feed-blur" compact/></span><StorageImage file={banner.image_id} alt={banner.title} className="ad-feed-image"/></Tag>;
+ const target=banner.phone?`tel:${banner.phone}`:banner.link;
+ const Tag=target?'a':'div';
+ return <Tag ref={ref} className="ad-feed-card" href={target||undefined} style={height?{height,aspectRatio:'auto'}:undefined} data-testid="feed-advertisement" aria-label={`${t('ads.sponsored')}: ${banner.title}`}><span className="ad-feed-backdrop" aria-hidden="true"><StorageImage file={banner.image_id} alt="" className="ad-feed-blur" compact/></span><StorageImage file={banner.image_id} alt={banner.title} className="ad-feed-image"/></Tag>;
 }
 export default function ProductFeed({products,renderProduct}){
  const [banners,setBanners]=useState([]);

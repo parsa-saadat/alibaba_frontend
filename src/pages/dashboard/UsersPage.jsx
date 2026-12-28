@@ -40,7 +40,7 @@ const initialOf = (user) => (fullNameOf(user)[0] || translateText('ک')).toUpper
 const roleMeta = (user) => {
   const role = String(user.role || 'user').toLowerCase();
   if (role === 'admin' || role === 'root')
-    return { label: translateText('مدیر'), color: '#ff6a00', bg: 'rgba(255,106,0,0.14)' };
+    return { label: translateText('مدیر'), color: '#e85d04', bg: 'rgba(232,93,4,0.14)' };
   if (user.is_seller || role === 'seller')
     return { label: translateText('فروشنده'), color: '#2563eb', bg: 'rgba(37,99,235,0.14)' };
   return { label: translateText('کاربر'), color: '#17994f', bg: 'rgba(23,153,79,0.14)' };
@@ -222,7 +222,7 @@ function UsersPage() {
           value={toFa(stats.admins)}
           hint={translateText('دسترسی کامل')}
           icon={ShieldCheck}
-          tint="#ff6a00"
+          tint="#e85d04"
         />
         <StatTile
           label={translateText('مورد اعتماد')}
@@ -390,8 +390,8 @@ function UsersPage() {
                         style={{
                           background: u.seller_approved_status
                             ? 'rgba(23,153,79,0.14)'
-                            : 'rgba(255,106,0,0.14)',
-                          color: u.seller_approved_status ? '#17994f' : '#ff6a00',
+                            : 'rgba(232,93,4,0.14)',
+                          color: u.seller_approved_status ? '#17994f' : '#e85d04',
                         }}
                       >
                         {u.seller_approved_status

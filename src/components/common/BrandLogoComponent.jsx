@@ -2,15 +2,9 @@ import { t as translateText } from '../../i18n/runtime.js';
 import React from 'react';
 
 /*
- * نشان ژئوکالا.
- *
- * دو حالت:
- *  - variant="mark": فقط نشان (پین + دوربین)؛ جای آیکون‌های کوچک، فوتر پنل‌ها و فاوآیکون.
- *  - variant="full": لوگوتایپ کامل «GeoCala» + نشان؛ جای هدر، منوی موبایل و فوتر.
- *
- * فایل‌ها در `public/` هستند و دو نسخه دارند: روشن برای تم تاریک و زغالی و نارنجی برای تم روشن
- * (کلاس‌های `brand-on-dark` / `brand-on-light` در index.css مهمان‌دار این کارند).
- * برای عوض کردن لوگو کافی است همان چهار فایل PNG را جای‌گذاری کنید.
+ * نشان برگرفته از تصویر ارسالی: پین قرمز، گیرندهٔ GPS و نقشه.
+ * نسخهٔ full چیدمان افقی نماد و نوشتهٔ Geocala است؛ mark فقط نماد است.
+ * فایل‌های محلی PNG برای زمینه‌های روشن و تیره آماده شده‌اند.
  */
 
 const MARK_SIZES = {
@@ -59,8 +53,8 @@ function BrandLogoComponent({
   className = '',
   alt = translateText("ژئوکالا"),
 }) {
-  const darkSrc = variant === 'full' ? '/logo.png' : '/logo-mark.png';
-  const lightSrc = variant === 'full' ? '/logo-on-light.png' : '/logo-mark-on-light.png';
+  const darkSrc = variant === 'full' ? '/logo.png?v=geocala-horizontal-2' : '/logo-mark.png?v=geocala-horizontal-2';
+  const lightSrc = variant === 'full' ? '/logo-on-light.png?v=geocala-horizontal-2' : '/logo-mark-on-light.png?v=geocala-horizontal-2';
   const heightClass =
     variant === 'full'
       ? FULL_SIZES[size] || FULL_SIZES.sm
@@ -73,8 +67,8 @@ function BrandLogoComponent({
         src={darkSrc}
         alt={alt}
         draggable="false"
-        width={variant === 'full' ? 1549 : 512}
-        height={variant === 'full' ? 403 : 512}
+        width={variant === 'full' ? 1240 : 512}
+        height={variant === 'full' ? 300 : 512}
         className={`w-auto max-w-none object-contain ${heightClass} ${className}`}
       />
     );
@@ -87,8 +81,8 @@ function BrandLogoComponent({
         light={lightSrc}
         alt={alt}
         heightClass={heightClass}
-        width={1549}
-        height={403}
+        width={1240}
+        height={300}
         className={className}
       />
     );

@@ -1,3 +1,4 @@
+import ProductVideoEditor from './ProductVideoEditor';
 import { editableAttributes, attributePayload, validAttributes } from '../../utils/helpers/attributes.mjs';
 import MoneyInput, { usePriceEntry } from './PriceInputComponent';
 import { language } from '../../i18n/runtime';
@@ -38,6 +39,7 @@ const DEFAULT_FORM = {
   advertiser_name: '',
   contact_phone: '',
   images_id: [],
+  videos_id: [],
   price_amount: 100,
   translations: {},
   has_discount: false,
@@ -163,6 +165,7 @@ function ProductEditorComponent({
       production: product.production ?? '',
       advertiser_name: product.advertiser_name || '',
       contact_phone: product.contact_phone || '',
+      videos_id: (product.videos_id||[]).map(getId).filter(Boolean),
       images_id: Array.isArray(product.images_id) ?
       product.images_id.map(getId).filter(Boolean) :
       [],
@@ -333,6 +336,7 @@ function ProductEditorComponent({
       ...(!legacyContactUnchanged('advertiser_name')?{advertiser_name: form.advertiser_name.trim()}:{}),
       ...(!legacyContactUnchanged('contact_phone')?{contact_phone: normalizedPhone}:{}),
       images_id: form.images_id,
+      videos_id: form.videos_id,
       price: submittedPrice,
 
       discount: discountPayload,
@@ -466,7 +470,7 @@ function ProductEditorComponent({
               resetKey={(product ? getId(product) : 'new-product') + content.locale}
               fallback={
               <div className="space-y-2">
-                  <p className="text-[11px] leading-6" style={{ color: '#ff6a00' }}>
+                  <p className="text-[11px] leading-6" style={{ color: '#e85d04' }}>
                     {translateText('ویرایشگر بصری باز نشد؛ متن Markdown را همین‌جا ویرایش کنید. ')}
                   </p>
                   <textarea
@@ -580,6 +584,7 @@ function ProductEditorComponent({
               </div>
             }
 
+            <ProductVideoEditor ids={form.videos_id} onChange={videos_id=>setForm(prev=>({...prev,videos_id}))} onBusyChange={setUploading} disabled={saving||uploading} productId={getId(product)}/>
             {form.images_id.length === 0 ?
             <div className="rounded-xl border border-dashed border-theme p-8 text-center text-xs muted">
                 {translateText('هنوز تصویری انتخاب نشده است. روی «آپلود تصویر» بزنید. ')}

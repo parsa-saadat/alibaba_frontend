@@ -96,7 +96,7 @@ const MainApp = () => {
         <div className="text-center space-y-4" role="status" aria-live="polite">
           <div
             className="mx-auto h-14 w-14 rounded-full animate-spin"
-            style={{ border: '3px solid rgba(255,255,255,.14)', borderTopColor: '#ff6a00' }}
+            style={{ border: '3px solid rgba(255,255,255,.14)', borderTopColor: '#e85d04' }}
           />
           <p className="text-sm font-bold" style={{ color: '#f5f5f5' }}>
             {translateText('در حال بارگذاری ژئوکالا… ')}

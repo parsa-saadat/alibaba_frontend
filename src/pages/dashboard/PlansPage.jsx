@@ -73,6 +73,8 @@ const EMPTY_PLAN = {
   max_products: '',
   max_shops: '',
   max_images_per_product: '',
+  max_videos_per_product: 0,
+  max_video_size_mb: 25,
   description: '',
   is_featured: false,
   inactive: false,
@@ -110,6 +112,8 @@ function planToForm(pl) {
     max_products: pl.features?.max_products ?? '',
     max_shops: pl.features?.max_shops ?? '',
     max_images_per_product: pl.features?.max_images_per_product ?? '',
+    max_videos_per_product: pl.features?.max_videos_per_product??0,
+    max_video_size_mb: pl.features?.max_video_size_mb??25,
     description: pl.description || '',
     is_featured: Boolean(pl.is_featured),
     inactive: pl.status === 'INACTIVE',
@@ -298,6 +302,8 @@ function PlansPage() {
     }
 
     const features = {
+      max_videos_per_product:Number(planForm.max_videos_per_product||0),
+      max_video_size_mb:Number(planForm.max_video_size_mb||0),
       max_products: planForm.max_products === '' ? 50 : Number(planForm.max_products),
       
       max_images_per_product:
@@ -308,6 +314,7 @@ function PlansPage() {
         throw new Error(translateText('سقف‌ها باید عدد صحیح و حداقل ۰ باشند'));
     });
 
+    if(features.max_videos_per_product>10||features.max_video_size_mb>100||features.max_videos_per_product>0&&features.max_video_size_mb<1)throw new Error(translateText('video.invalidLimits'));
     const sort = planForm.sort_order === '' ? 0 : Number(planForm.sort_order);
     if (!Number.isInteger(sort) || sort < 0)
       throw new Error(translateText('ترتیب نمایش معتبر نیست'));
@@ -511,6 +518,8 @@ function PlansPage() {
               value={planForm.max_images_per_product}
               onChange={(e) => set('max_images_per_product', e.target.value)}
             />
+            <label className="text-xs muted">{translateText('video.countLimit')}<input className="input mt-1" type="number" min={0} max={10} value={planForm.max_videos_per_product} onChange={e=>set('max_videos_per_product',e.target.value)}/></label>
+            <label className="text-xs muted">{translateText('video.sizeLimit')}<input className="input mt-1" type="number" min={0} max={100} value={planForm.max_video_size_mb} onChange={e=>set('max_video_size_mb',e.target.value)}/></label>
             <input
               className="input"
               type="number"
@@ -676,6 +685,8 @@ function PlansPage() {
                       {faNum(pl.features?.max_images_per_product)}
                       {translateText(' تصویر')}
                     </div>
+                    <div>{translateText('video.countLimit')}: {faNum(pl.features?.max_videos_per_product||0)}</div>
+                    <div>{translateText('video.sizeLimit')}: {faNum(pl.features?.max_video_size_mb||0)}</div>
                     {pl.discount && expDate && (
                       <div className={expired ? 'text-red-400' : 'text-emerald-400'}>
                         {translateText('تخفیف ')}
